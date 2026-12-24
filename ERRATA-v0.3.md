@@ -44,6 +44,14 @@ e_{\mathrm{ADC}}(b)=e_{\mathrm{ADC}}^{\mathrm{ref}}2^{b-b_{\mathrm{ref}}},
 
 **影响范围。** 仅 live 理论文档的结构化改写；v0.3 数据/代码未变。
 
+## E-03｜冻结文档副本保留旧环境路径（刻意不修）
+
+**现象。** 公开仓库 live README 里的本机 Python 绝对路径已在 `main` 的 `0560e1b` 清除；但 v0.2/v0.3 冻结快照内的 README 文档副本仍是冻结时的字节，仍含旧的运行环境命令。`results/frozen-v0.2/README.md`、`results/frozen-v0.3/README.md` 受各自 `MANIFEST.json` 的文档哈希保护。
+
+**决定（2026-12-24）。** 保留冻结快照，不修改文档哈希，不重写 Git 历史。原因是这些文档副本是可复现冻结版本的一部分；为了清除本机路径而改动它们会破坏已公开的校验链。运行说明应以 live [README.md](README.md)、[results/README.md](results/README.md) 与 [results/v0.3/README.md](results/v0.3/README.md) 为准，它们均使用通用 `pip` / `python -m` 命令。
+
+**影响范围。** 公开仓库当前树仍会在这两份冻结 README 中找到旧环境路径；这是被记录的、接受的历史残留，不是未完成的哈希修复，也不构成修改冻结链的理由。具体规则见 [WORKFLOW.md](WORKFLOW.md) 第 1 节第 7 条。
+
 ## 引用建议
 
 - **v0.3 数据、图与实验结果**：引用 [results/frozen-v0.3/MANIFEST.json](results/frozen-v0.3/MANIFEST.json) 对应的冻结版本；不要用 live 文档中的修正反推 v0.3 快照已改。
