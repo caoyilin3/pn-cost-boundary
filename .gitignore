@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local project-specific caches (not part of the published repo)
+_review/
+data/

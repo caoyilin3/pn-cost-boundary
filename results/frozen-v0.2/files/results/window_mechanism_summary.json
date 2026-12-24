@@ -1,0 +1,156 @@
+{
+  "warning": "SYNTHETIC S1 ILLUSTRATION ONLY. Derived from frozen v0.2 results; not a measurement and not a universal scaling law.",
+  "source": "results/gemv_grid_sweep.csv",
+  "provenance": "synthetic:PN-S1-illustrative-v0.1",
+  "evidence_tier": "descriptive arithmetic on v0.2 synthetic simulation output",
+  "plot_bits": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "selected_shapes": [
+    "128x32",
+    "256x64",
+    "512x128"
+  ],
+  "mechanism_at_10bit": [
+    {
+      "shape": "128x32",
+      "K": 128,
+      "N": 32,
+      "dac_bits": 10,
+      "adc_bits": 10,
+      "weight_read_bits_per_eval": 49152,
+      "conversion_events": 160,
+      "E_digital_total_pj": 103269.2,
+      "E_conv_analog_pj": 61856.0,
+      "conversion_headroom_pj": 98978.03775999999,
+      "chi_C": 0.6249467194933407,
+      "conversion_share": 0.9351270395481143,
+      "both_gates": true,
+      "quality_pass": true,
+      "net_win": true
+    },
+    {
+      "shape": "256x64",
+      "K": 256,
+      "N": 64,
+      "dac_bits": 10,
+      "adc_bits": 10,
+      "weight_read_bits_per_eval": 196608,
+      "conversion_events": 320,
+      "E_digital_total_pj": 404721.0,
+      "E_conv_analog_pj": 123712.0,
+      "conversion_headroom_pj": 395898.35104,
+      "chi_C": 0.3124842517656777,
+      "conversion_share": 0.933431377913388,
+      "both_gates": true,
+      "quality_pass": true,
+      "net_win": true
+    },
+    {
+      "shape": "512x128",
+      "K": 512,
+      "N": 128,
+      "dac_bits": 10,
+      "adc_bits": 10,
+      "weight_read_bits_per_eval": 786432,
+      "conversion_events": 640,
+      "E_digital_total_pj": 1602401.4,
+      "E_conv_analog_pj": 247424.0,
+      "conversion_headroom_pj": 1583644.8041599998,
+      "chi_C": 0.15623705476761826,
+      "conversion_share": 0.9295343231883271,
+      "both_gates": true,
+      "quality_pass": true,
+      "net_win": true
+    }
+  ],
+  "ratios_for_doubling_both_dimensions": {
+    "128x32 -> 256x64": {
+      "weight_read_bits_x": 4.0,
+      "conversion_events_x": 2.0,
+      "E_digital_total_x": 3.919087201217788,
+      "E_conv_x": 2.0,
+      "headroom_x": 3.9998605751304805,
+      "chi_C_x": 0.500017428716189
+    },
+    "256x64 -> 512x128": {
+      "weight_read_bits_x": 4.0,
+      "conversion_events_x": 2.0,
+      "E_digital_total_x": 3.959274166648135,
+      "E_conv_x": 2.0,
+      "headroom_x": 4.000129831306104,
+      "chi_C_x": 0.4999837716134752
+    }
+  },
+  "boundaries_by_shape": {
+    "128x32": {
+      "quality_pass_bits": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "net_win_bits": [
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "both_gates_bits": [
+        10
+      ]
+    },
+    "256x64": {
+      "quality_pass_bits": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "net_win_bits": [
+        4,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "both_gates_bits": [
+        10,
+        11
+      ]
+    },
+    "512x128": {
+      "quality_pass_bits": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "net_win_bits": [
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "both_gates_bits": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "reading": "At fixed 10-bit converters, doubling K and N raises baseline weight-read bits about 4x and headroom about 4x, while converter events and E_conv rise about 2x. Chi_C therefore halves and the energy upper boundary moves one bit wider. Quality lower boundary is the same 10 bits for these three shapes. E_wr is zero because every run is static inference with refresh_fraction_per_eval=0."
+}

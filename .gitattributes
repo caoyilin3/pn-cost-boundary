@@ -1,0 +1,3 @@
+# Preserve bytes exactly: v0.2/v0.3 frozen snapshots are verified by SHA-256.
+# In particular, do not let Git convert LF to CRLF on checkout.
+* -text

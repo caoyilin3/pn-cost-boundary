@@ -1,0 +1,276 @@
+{
+  "release": "v0.3",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-23T13:42:56Z",
+  "frozen_at_local": "2026-12-23T21:42:56+08:00",
+  "primary_provenance": "synthetic:PN-S1-illustrative-v0.1",
+  "public_anchor_scope": "partial: host DRAM (Horowitz 2014) and 8-bit ADC (Chan et al. 2012) only; DAC, cell, instance, write/verify and all device nonidealities remain S1 synthetic",
+  "evidence_note": "Synthetic S1 energy/device scenario, with a partial public-parameter anchor. MNIST accuracy is on the real test split; nonidealities and energy are simulated. Not a chip measurement and not a complete device calibration.",
+  "scope": "v0.3 post-v0.2 analysis: paired multi-seed CI, noise-energy coupling, P3 write/refresh/drift, expanded sparsity/range sweep, partial public anchor",
+  "v02_prerequisite": {
+    "release": "v0.2",
+    "snapshot_path": "results/frozen-v0.2",
+    "manifest_path": "results/frozen-v0.2/MANIFEST.json",
+    "manifest_sha256": "19d79891fb8f149c23b16599abee90f31a1e0b31cfc1372ec6fb711881308a63",
+    "sha256sums_path": "results/frozen-v0.2/SHA256SUMS.txt",
+    "sha256sums_sha256": "a66c8fe0a407d04f85192ce99f59d23c83b7fef100c1288f4c890bd2342d008b",
+    "artifact_count": 27,
+    "frozen_at_local": "2026-12-21T22:25:37+08:00",
+    "verification_command": "python -m experiments.freeze_v0_2 --check --check-live",
+    "note": "v0.3 scripts import v0.2 pnmodel modules and read v0.2 MNIST checkpoint/calibration and frozen parameters. The v0.2 snapshot remains the immutable source for those prerequisites; its manifest and SHA256SUMS are copied in dependencies/ for this release."
+  },
+  "artifact_count": 33,
+  "artifacts": [
+    {
+      "original_path": "results/v0.3/paired_ci_replicates.csv",
+      "snapshot_path": "files/results/v0.3/paired_ci_replicates.csv",
+      "bytes": 18738,
+      "sha256": "8b58e093314dd7943335d35fac23a2c5227ff33a6427c37dcb1394ef7d438c3e"
+    },
+    {
+      "original_path": "results/v0.3/paired_ci_summary.csv",
+      "snapshot_path": "files/results/v0.3/paired_ci_summary.csv",
+      "bytes": 10761,
+      "sha256": "6f9ae712bc714798371dfb17e64cfec3b1e0529bde0814e66542adbd351e6006"
+    },
+    {
+      "original_path": "results/v0.3/paired_ci_summary.json",
+      "snapshot_path": "files/results/v0.3/paired_ci_summary.json",
+      "bytes": 54735,
+      "sha256": "0e975178fa3c985177d6b98d8a5c0a1f5ca75d5d31ef6ab2625e14775afe8412"
+    },
+    {
+      "original_path": "results/v0.3/paired_ci_contrasts.json",
+      "snapshot_path": "files/results/v0.3/paired_ci_contrasts.json",
+      "bytes": 5514,
+      "sha256": "14715589b7b2b57842fcf1e891029926510c622f6e12ebb73af0b32bb5f23d09"
+    },
+    {
+      "original_path": "results/v0.3/coupling_points.csv",
+      "snapshot_path": "files/results/v0.3/coupling_points.csv",
+      "bytes": 8065,
+      "sha256": "2c7aef7c03bd124c70c875e8bb201c4dc18dc052ab49605ed17ae6b3a4264203"
+    },
+    {
+      "original_path": "results/v0.3/coupling_results.json",
+      "snapshot_path": "files/results/v0.3/coupling_results.json",
+      "bytes": 28649,
+      "sha256": "1fbb7b0c78b0abf5bb8c0e46420c3df3886d70bc9abf8366aa838093d4043449"
+    },
+    {
+      "original_path": "results/v0.3/p3_refresh_points.csv",
+      "snapshot_path": "files/results/v0.3/p3_refresh_points.csv",
+      "bytes": 2386,
+      "sha256": "60f453d8f564328eff91dc45254fab98ef3411e1482706b8d9a26c836e45934a"
+    },
+    {
+      "original_path": "results/v0.3/p3_write_policies.csv",
+      "snapshot_path": "files/results/v0.3/p3_write_policies.csv",
+      "bytes": 2453,
+      "sha256": "3cd28e5edee230afdbf105844317c517e82fa52da7eb4008b6f42053b37d7b5b"
+    },
+    {
+      "original_path": "results/v0.3/p3_results.json",
+      "snapshot_path": "files/results/v0.3/p3_results.json",
+      "bytes": 16001,
+      "sha256": "8dd0444cd83845b203363dbe834fcf9304d1ac3bef73787e48f2cac5ea808a1a"
+    },
+    {
+      "original_path": "results/v0.3/sparsity_grid.csv",
+      "snapshot_path": "files/results/v0.3/sparsity_grid.csv",
+      "bytes": 74043,
+      "sha256": "145a7a9315ed030502f306654d813b587d70cad279ed1be5a75e5576a7a9c49e"
+    },
+    {
+      "original_path": "results/v0.3/sparsity_summary.json",
+      "snapshot_path": "files/results/v0.3/sparsity_summary.json",
+      "bytes": 18435,
+      "sha256": "f16929c10f132aac7e37465aa93a1b4634687ab4dad4eab19003cef642f7cd6d"
+    },
+    {
+      "original_path": "results/v0.3/literature_anchor_grid.csv",
+      "snapshot_path": "files/results/v0.3/literature_anchor_grid.csv",
+      "bytes": 18285,
+      "sha256": "90001b0dd0750cb6c6fc38de8c1f24102e4aadc9596d15d3100255a81350173c"
+    },
+    {
+      "original_path": "results/v0.3/literature_anchor_summary.json",
+      "snapshot_path": "files/results/v0.3/literature_anchor_summary.json",
+      "bytes": 11474,
+      "sha256": "d601c11efb33d3524237db915be4d2017193ce8c7597394b75825b909a861dab"
+    },
+    {
+      "original_path": "figures/PN-E5-v0.3-多种子配对重复.png",
+      "snapshot_path": "files/figures/PN-E5-v0.3-多种子配对重复.png",
+      "bytes": 262643,
+      "sha256": "de5b1b041b52eb426e25dd22492c7b0ba40ba7b963f70047f1c89bcc2fe89dc9"
+    },
+    {
+      "original_path": "figures/PN-E6-v0.3-噪声能量耦合.png",
+      "snapshot_path": "files/figures/PN-E6-v0.3-噪声能量耦合.png",
+      "bytes": 279271,
+      "sha256": "341e47dc36ff36c04a4f2920ad41fb983d67aff25c63a162a4315afcf9e34d3f"
+    },
+    {
+      "original_path": "figures/PN-E7-v0.3-稀疏度形状量程.png",
+      "snapshot_path": "files/figures/PN-E7-v0.3-稀疏度形状量程.png",
+      "bytes": 313033,
+      "sha256": "af233221eb0f6b58ac0d44740a1be1538fa5883d25c2e3aa6b87704474a1eb26"
+    },
+    {
+      "original_path": "figures/PN-E8-v0.3-写入刷新漂移.png",
+      "snapshot_path": "files/figures/PN-E8-v0.3-写入刷新漂移.png",
+      "bytes": 377227,
+      "sha256": "2d30dc8703edb4539be42199650dcec4f5044e3e39a983a2d801fc3c13bde1fe"
+    },
+    {
+      "original_path": "pnmodel/instances.py",
+      "snapshot_path": "files/pnmodel/instances.py",
+      "bytes": 2758,
+      "sha256": "fd0217f3f664175c8070fd74ec498e02b142db9fa63fe961a1372ed7065d6d1a"
+    },
+    {
+      "original_path": "pnmodel/policy.py",
+      "snapshot_path": "files/pnmodel/policy.py",
+      "bytes": 2741,
+      "sha256": "9544be9e63c47630f67cfab95f3e0a40689cc3818ed367348ee5b688049ad8e6"
+    },
+    {
+      "original_path": "pnmodel/stats.py",
+      "snapshot_path": "files/pnmodel/stats.py",
+      "bytes": 1555,
+      "sha256": "41fe16f6a7c5ccc9cfc8abba812f1369915332ce2f77cd56d105e1b3efe7198f"
+    },
+    {
+      "original_path": "experiments/run_v03_paired_ci.py",
+      "snapshot_path": "files/experiments/run_v03_paired_ci.py",
+      "bytes": 11127,
+      "sha256": "9139149490de758c41eef82570324a7d069662fff7cb965a0495797e67c9d72b"
+    },
+    {
+      "original_path": "experiments/derive_v03_contrasts.py",
+      "snapshot_path": "files/experiments/derive_v03_contrasts.py",
+      "bytes": 1800,
+      "sha256": "551c468d6c873df768e2bfba08d9b05cd4529b3a23ae6eed7e0a7735d8b6ac79"
+    },
+    {
+      "original_path": "experiments/run_v03_coupling.py",
+      "snapshot_path": "files/experiments/run_v03_coupling.py",
+      "bytes": 11438,
+      "sha256": "6f7cf965fba52d79ad5123de318133eb78dda1d480da0461fc4c0610f41b9bb9"
+    },
+    {
+      "original_path": "experiments/run_v03_p3.py",
+      "snapshot_path": "files/experiments/run_v03_p3.py",
+      "bytes": 10815,
+      "sha256": "402455506c784c67cf6c6daed7fb111909f9f91f2d8ffffe1fd7386eeaca780c"
+    },
+    {
+      "original_path": "experiments/run_v03_sparsity.py",
+      "snapshot_path": "files/experiments/run_v03_sparsity.py",
+      "bytes": 10165,
+      "sha256": "c384ed4323cb79092ef5b32907664dadc6e0a9bb32b59f1f5b607f34b9d45e46"
+    },
+    {
+      "original_path": "experiments/run_v03_literature_anchor.py",
+      "snapshot_path": "files/experiments/run_v03_literature_anchor.py",
+      "bytes": 6488,
+      "sha256": "9784aa087040993f52beab94727260e93797a871b8e24c9101d679b695484954"
+    },
+    {
+      "original_path": "experiments/make_v03_paired_ci_figure.py",
+      "snapshot_path": "files/experiments/make_v03_paired_ci_figure.py",
+      "bytes": 8930,
+      "sha256": "1689483827d74f68c40065227a7caa4204dcc62c428b93060d924cbd492873b0"
+    },
+    {
+      "original_path": "experiments/make_v03_coupling_figure.py",
+      "snapshot_path": "files/experiments/make_v03_coupling_figure.py",
+      "bytes": 9071,
+      "sha256": "3ce35c7651b68fd47afb8da0fc6c6f8268bbdb6aa8311428b0cf871f10627377"
+    },
+    {
+      "original_path": "experiments/make_v03_sparsity_figure.py",
+      "snapshot_path": "files/experiments/make_v03_sparsity_figure.py",
+      "bytes": 9659,
+      "sha256": "55993620362fcddbfd0ee0786f21eb519bb66a3fc9efeaba292c606fe8a9e559"
+    },
+    {
+      "original_path": "experiments/make_v03_p3_figure.py",
+      "snapshot_path": "files/experiments/make_v03_p3_figure.py",
+      "bytes": 9595,
+      "sha256": "96e49a96be75491d90d2c842f1d039e7b114bc8d76a3d3e9541cca71d60f8341"
+    },
+    {
+      "original_path": "experiments/freeze_v0_3.py",
+      "snapshot_path": "files/experiments/freeze_v0_3.py",
+      "bytes": 15952,
+      "sha256": "49aa06e4c664f932772a99ff633b52dc6b3fbda705646c5999fca22899b5edeb"
+    },
+    {
+      "original_path": "tests/test_policy_v03.py",
+      "snapshot_path": "files/tests/test_policy_v03.py",
+      "bytes": 2940,
+      "sha256": "351eae47a2148d7cb7ab865b12cac4dc50d05915c36b3092063b33496a30b49d"
+    },
+    {
+      "original_path": "tests/test_v03_artifacts.py",
+      "snapshot_path": "files/tests/test_v03_artifacts.py",
+      "bytes": 4226,
+      "sha256": "069c051f100e91e4395aa90c21466337dca4f97b7485e35f7f6e9dfb325364d3"
+    }
+  ],
+  "dependency_copies": [
+    {
+      "original_path": "results/frozen-v0.2/MANIFEST.json",
+      "snapshot_path": "dependencies/v0.2-MANIFEST.json",
+      "bytes": 7911,
+      "sha256": "19d79891fb8f149c23b16599abee90f31a1e0b31cfc1372ec6fb711881308a63"
+    },
+    {
+      "original_path": "results/frozen-v0.2/SHA256SUMS.txt",
+      "snapshot_path": "dependencies/v0.2-SHA256SUMS.txt",
+      "bytes": 2858,
+      "sha256": "a66c8fe0a407d04f85192ce99f59d23c83b7fef100c1288f4c890bd2342d008b"
+    }
+  ],
+  "document_count": 3,
+  "documents": [
+    {
+      "role": "v0.3 report",
+      "original_path": "results/v0.3/README.md",
+      "snapshot_path": "README.md",
+      "bytes": 24967,
+      "source_sha256_at_freeze": "84975f5035817e36421422d4a1b2cb3d2b3589f3f2ac2bd4e4cead08f64a928b",
+      "snapshot_sha256": "82d586c5c8e7a7acecfba35d3d0e6594a5691ab06343b77b12074088e688216b",
+      "live_locked": false,
+      "note": "Snapshot copy with links rewritten for this directory; live docs may evolve."
+    },
+    {
+      "role": "research positioning",
+      "original_path": "POSITIONING.md",
+      "snapshot_path": "POSITIONING.md",
+      "bytes": 9217,
+      "source_sha256_at_freeze": "5e0da23d43fb6a3861ecd31f473bed20925181686c1b23e4127cf3fe2616a879",
+      "snapshot_sha256": "40582af482125445404f9cce3921f1b295749a5307828e057ce94dd6329d0d4c",
+      "live_locked": false,
+      "note": "Snapshot copy with links rewritten for this directory; live docs may evolve."
+    },
+    {
+      "role": "four-pillar theory memo",
+      "original_path": "02-四条理论支柱.md",
+      "snapshot_path": "02-四条理论支柱.md",
+      "bytes": 25806,
+      "source_sha256_at_freeze": "65925f0125d229639718184ee7791836ebfed71f6114175e778e7a9ea7e4157c",
+      "snapshot_sha256": "23c287a45dd1866a90e352e47ab3c302f25a38af7a88fec1b6ae36dce1a0f5c0",
+      "live_locked": false,
+      "note": "Snapshot copy with links rewritten for this directory; live docs may evolve."
+    }
+  ],
+  "cover_readme": {
+    "snapshot_path": "README.md",
+    "description": "Frozen copy of results/v0.3/README.md, links rewritten."
+  },
+  "verification_command": "python -m experiments.freeze_v0_3 --check",
+  "verification_scope": "Default --check verifies this snapshot against its manifest; --check-live also verifies live v0.3 data/figures/code AND the v0.2 prerequisite manifest hash. Live documents may evolve; snapshot document copies stay immutable."
+}

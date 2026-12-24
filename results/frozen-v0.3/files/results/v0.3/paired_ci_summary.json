@@ -1,0 +1,1581 @@
+{
+  "warning": "POST-FREEZE v0.3 simulated experimental evidence. MNIST accuracy is on the real test split; energy is not involved in this table. CIs describe variation across simulated array/noise instances, conditional on this fixed trained model and fixed 10,000-image test set.",
+  "status": "v0.3 paired multi-seed / multi-array-instance replication",
+  "design": {
+    "n_replicates": 10,
+    "conditions": [
+      {
+        "id": "d2d_c2c",
+        "group": "main_group",
+        "fields": {
+          "d2d_rel_sigma": 0.008,
+          "c2c_rel_sigma": 0.008
+        }
+      },
+      {
+        "id": "read_nl_drift",
+        "group": "main_group",
+        "fields": {
+          "read_noise_rel_std": 0.0005,
+          "iv_nonlinearity": 0.03,
+          "drift_per_read": 0.0002
+        }
+      },
+      {
+        "id": "all",
+        "group": "main_group",
+        "fields": {
+          "d2d_rel_sigma": 0.008,
+          "c2c_rel_sigma": 0.008,
+          "read_noise_rel_std": 0.0005,
+          "iv_nonlinearity": 0.03,
+          "drift_per_read": 0.0002
+        }
+      },
+      {
+        "id": "d2d_only",
+        "group": "component",
+        "fields": {
+          "d2d_rel_sigma": 0.008
+        }
+      },
+      {
+        "id": "c2c_only",
+        "group": "component",
+        "fields": {
+          "c2c_rel_sigma": 0.008
+        }
+      },
+      {
+        "id": "read_noise_only",
+        "group": "component",
+        "fields": {
+          "read_noise_rel_std": 0.0005
+        }
+      },
+      {
+        "id": "iv_nonlinearity_only",
+        "group": "component",
+        "fields": {
+          "iv_nonlinearity": 0.03
+        }
+      },
+      {
+        "id": "drift_only",
+        "group": "component",
+        "fields": {
+          "drift_per_read": 0.0002
+        }
+      }
+    ],
+    "quant_only_baseline_point_metrics": {
+      "accuracy": 0.9658,
+      "delta_Q": 0.0,
+      "delta_Q_pp": 0.0,
+      "logit_rmse_vs_float": 0.1395672902035952,
+      "flips": 23,
+      "layer1_p99_abs": 0.12679725908694042,
+      "layer1_p99_over_rms": 0.03686683583059594,
+      "layer2_p99_abs": 0.3501590712940377,
+      "layer2_p99_over_rms": 0.053387998321694004
+    },
+    "program_seed_rule": "program_seed = 310000 + 1000*replicate",
+    "noise_seed_rule": "noise_seed = 410000 + 1000*replicate",
+    "same_seed_across_conditions": true,
+    "d2d_semantics": "D2D drawn once per layer per replicate and fixed for all 10,000 test images: each replicate is one programmed-array instance.",
+    "noise_semantics": "C2C/read noise drawn inside crossbar_gemv per input pass from one streaming Generator per layer per replicate. Drift is reset to read_index=0 at each 250-image chunk (v0.2 ablation convention).",
+    "bootstrap": {
+      "method": "percentile bootstrap of the mean across 10 independent replicates",
+      "resamples": 20000,
+      "seed": 20261222,
+      "level": 0.95
+    },
+    "delta_Q_sign": "accuracy_float - accuracy_condition, positive = degradation",
+    "p99": "0.99 quantile across 10,000 test samples x that layer's units"
+  },
+  "conditions": {
+    "d2d_c2c": {
+      "group": "main_group",
+      "fields": {
+        "d2d_rel_sigma": 0.008,
+        "c2c_rel_sigma": 0.008
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.9659599999999999,
+          "sd": 0.00035652645218990083,
+          "min": 0.9652,
+          "max": 0.9666,
+          "ci_low": 0.9657399999999999,
+          "ci_high": 0.96616,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": -0.015999999999998238,
+          "sd": 0.03565264521899009,
+          "min": -0.08000000000000229,
+          "max": 0.060000000000004494,
+          "ci_low": -0.036000000000000476,
+          "ci_high": 0.00600000000000267,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.17362970182062226,
+          "sd": 0.004879842032607946,
+          "min": 0.16736706969543524,
+          "max": 0.18498547633748572,
+          "ci_low": 0.17107026046679544,
+          "ci_high": 0.17674555995701682,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 29.8,
+          "sd": 3.966526608171604,
+          "min": 22.0,
+          "max": 34.0,
+          "ci_low": 27.4,
+          "ci_high": 32.1,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.15044354763053186,
+          "sd": 0.0030299554097709333,
+          "min": 0.14563679686228337,
+          "max": 0.15693120295990307,
+          "ci_low": 0.14876109321857262,
+          "ci_high": 0.15230728575613406,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.043742093576835936,
+          "sd": 0.0008809722660444815,
+          "min": 0.042344510594934874,
+          "max": 0.04562840662236812,
+          "ci_low": 0.043252847259584684,
+          "ci_high": 0.04429400081133858,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.45648574414565657,
+          "sd": 0.0194685554613252,
+          "min": 0.4301295888892194,
+          "max": 0.4952547041177151,
+          "ci_low": 0.4460138770733707,
+          "ci_high": 0.4688260383713386,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.069599396789183,
+          "sd": 0.0029683286583263653,
+          "min": 0.06558093064636132,
+          "max": 0.07551041649309358,
+          "ci_low": 0.06799613391854534,
+          "ci_high": 0.07148524608220723,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": -0.015999999999998238,
+          "sd": 0.03565264521899009,
+          "min": -0.08000000000000229,
+          "max": 0.060000000000004494,
+          "ci_low": -0.035999999999999366,
+          "ci_high": 0.00600000000000156,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 6.8,
+          "sd": 3.966526608171604,
+          "min": -1.0,
+          "max": 11.0,
+          "ci_low": 4.4,
+          "ci_high": 9.002499999999781,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.023646288543591458,
+          "sd": 0.003029955409770933,
+          "min": 0.018839537775342946,
+          "max": 0.030133943872962643,
+          "ci_low": 0.02198008298661459,
+          "ci_high": 0.02554611516084777,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.006875257746240007,
+          "sd": 0.0008809722660444817,
+          "min": 0.005477674764338934,
+          "max": 0.008761570791772179,
+          "ci_low": 0.006384448576153376,
+          "ci_high": 0.007426799466648199,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.10632667285161881,
+          "sd": 0.0194685554613252,
+          "min": 0.0799705175951817,
+          "max": 0.14509563282367738,
+          "ci_low": 0.09593839071979456,
+          "ci_high": 0.11831821255370574,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.016211398467488994,
+          "sd": 0.0029683286583263658,
+          "min": 0.012192932324667317,
+          "max": 0.022122418171399573,
+          "ci_low": 0.014615721885131605,
+          "ci_high": 0.01806039820880982,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 7,
+        "zero": 2,
+        "positive_degradation": 1
+      }
+    },
+    "read_nl_drift": {
+      "group": "main_group",
+      "fields": {
+        "read_noise_rel_std": 0.0005,
+        "iv_nonlinearity": 0.03,
+        "drift_per_read": 0.0002
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.96234,
+          "sd": 0.0008758487946621204,
+          "min": 0.9611,
+          "max": 0.9641,
+          "ci_low": 0.9618400000000001,
+          "ci_high": 0.96287,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": 0.34599999999999964,
+          "sd": 0.08758487946621203,
+          "min": 0.17000000000000348,
+          "max": 0.47000000000000375,
+          "ci_low": 0.2929999999999999,
+          "ci_high": 0.3959999999999986,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.7078613979412168,
+          "sd": 0.0013180070846766517,
+          "min": 0.7057728721503407,
+          "max": 0.7104123785703701,
+          "ci_low": 0.7070966128485809,
+          "ci_high": 0.708651717698929,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 137.6,
+          "sd": 7.244921593011818,
+          "min": 128.0,
+          "max": 150.0,
+          "ci_low": 133.5,
+          "ci_high": 141.9,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.5496583882793329,
+          "sd": 0.000722085003318767,
+          "min": 0.5480039785077097,
+          "max": 0.5503870895775196,
+          "ci_low": 0.5492012273856922,
+          "ci_high": 0.5500364822781185,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.15981548583561814,
+          "sd": 0.00020994924862559864,
+          "min": 0.1593344592433544,
+          "max": 0.16002735879977556,
+          "ci_low": 0.15967992018446453,
+          "ci_high": 0.15992548256537975,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.8376707676533108,
+          "sd": 0.005120865827571664,
+          "min": 1.831913308672524,
+          "max": 1.845541130376182,
+          "ci_low": 1.8347643625391525,
+          "ci_high": 1.8407947002120884,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.2801856981649232,
+          "sd": 0.0007807673672359108,
+          "min": 0.2793078708127215,
+          "max": 0.2813856753932354,
+          "ci_low": 0.27973988074988404,
+          "ci_high": 0.28065665772329307,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": 0.34599999999999964,
+          "sd": 0.08758487946621203,
+          "min": 0.17000000000000348,
+          "max": 0.47000000000000375,
+          "ci_low": 0.2929999999999999,
+          "ci_high": 0.3959999999999986,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 114.6,
+          "sd": 7.244921593011818,
+          "min": 105.0,
+          "max": 127.0,
+          "ci_low": 110.5,
+          "ci_high": 119.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.4228611291923926,
+          "sd": 0.000722085003318767,
+          "min": 0.42120671942076926,
+          "max": 0.4235898304905792,
+          "ci_low": 0.4223994230675263,
+          "ci_high": 0.42323927190393273,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.1229486500050222,
+          "sd": 0.00020994924862559864,
+          "min": 0.12246762341275846,
+          "max": 0.12316052296917962,
+          "ci_low": 0.12281376714944184,
+          "ci_high": 0.12306067227765323,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.4875116963592732,
+          "sd": 0.005120865827571664,
+          "min": 1.4817542373784864,
+          "max": 1.4953820590821443,
+          "ci_low": 1.4846274711422576,
+          "ci_high": 1.4906310668468694,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.22679769984322923,
+          "sd": 0.0007807673672359108,
+          "min": 0.22591987249102752,
+          "max": 0.2279976770715414,
+          "ci_low": 0.22635481657824827,
+          "ci_high": 0.22726680545673267,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 0,
+        "zero": 0,
+        "positive_degradation": 10
+      }
+    },
+    "all": {
+      "group": "main_group",
+      "fields": {
+        "d2d_rel_sigma": 0.008,
+        "c2c_rel_sigma": 0.008,
+        "read_noise_rel_std": 0.0005,
+        "iv_nonlinearity": 0.03,
+        "drift_per_read": 0.0002
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.96259,
+          "sd": 0.0009206881484339133,
+          "min": 0.9613,
+          "max": 0.9637,
+          "ci_low": 0.96204,
+          "ci_high": 0.96312,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": 0.32099999999999795,
+          "sd": 0.09206881484339133,
+          "min": 0.20999999999999908,
+          "max": 0.44999999999999485,
+          "ci_low": 0.268999999999997,
+          "ci_high": 0.37599999999999745,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.7150280524388999,
+          "sd": 0.001289280452779787,
+          "min": 0.7129680321294811,
+          "max": 0.7170362822448253,
+          "ci_low": 0.7142710118797896,
+          "ci_high": 0.7157708649315724,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 141.6,
+          "sd": 11.749231653365442,
+          "min": 129.0,
+          "max": 166.0,
+          "ci_low": 135.1,
+          "ci_high": 148.9,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.5542445272842643,
+          "sd": 0.0012117900632237087,
+          "min": 0.5523143859858706,
+          "max": 0.5564194843047405,
+          "ci_low": 0.553550817376401,
+          "ci_high": 0.5549801377312549,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.16114892502041286,
+          "sd": 0.00035233305233659803,
+          "min": 0.1605877283282277,
+          "max": 0.16178130291241066,
+          "ci_low": 0.160951936209213,
+          "ci_high": 0.16136094653829422,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.8562964532759518,
+          "sd": 0.008676322534538853,
+          "min": 1.8429014350931436,
+          "max": 1.8681432344760056,
+          "ci_low": 1.8511442848477522,
+          "ci_high": 1.8612116311631275,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.2830255162769805,
+          "sd": 0.001322860182375416,
+          "min": 0.2809832067471431,
+          "max": 0.28483176945353994,
+          "ci_low": 0.2822271076154287,
+          "ci_high": 0.2837837645978592,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": 0.32099999999999795,
+          "sd": 0.09206881484339133,
+          "min": 0.20999999999999908,
+          "max": 0.44999999999999485,
+          "ci_low": 0.26799999999999713,
+          "ci_high": 0.37599999999999745,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 118.6,
+          "sd": 11.749231653365442,
+          "min": 106.0,
+          "max": 143.0,
+          "ci_low": 112.1,
+          "ci_high": 125.9,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.4274472681973239,
+          "sd": 0.0012117900632237087,
+          "min": 0.4255171268989302,
+          "max": 0.42962222521780014,
+          "ci_low": 0.4267563461291428,
+          "ci_high": 0.42816428691973174,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.12428208918981691,
+          "sd": 0.00035233305233659803,
+          "min": 0.12372089249763177,
+          "max": 0.12491446708181472,
+          "ci_low": 0.1240839695916208,
+          "ci_high": 0.12449522439225397,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.5061373819819142,
+          "sd": 0.008676322534538853,
+          "min": 1.492742363799106,
+          "max": 1.517984163181968,
+          "ci_low": 1.500997992961787,
+          "ci_high": 1.5109992223001318,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.22963751795528653,
+          "sd": 0.001322860182375416,
+          "min": 0.2275952084254491,
+          "max": 0.23144377113184594,
+          "ci_low": 0.2288436011541224,
+          "ci_high": 0.23038438090959107,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 0,
+        "zero": 0,
+        "positive_degradation": 10
+      }
+    },
+    "d2d_only": {
+      "group": "component",
+      "fields": {
+        "d2d_rel_sigma": 0.008
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.9659700000000001,
+          "sd": 0.0002406010991015716,
+          "min": 0.9655,
+          "max": 0.9663,
+          "ci_low": 0.9658299999999999,
+          "ci_high": 0.9661099999999999,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": -0.016999999999999238,
+          "sd": 0.02406010991015716,
+          "min": -0.050000000000005596,
+          "max": 0.029999999999996696,
+          "ci_low": -0.030999999999997696,
+          "ci_high": -0.0020000000000019724,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.1567619356958354,
+          "sd": 0.005633514872227697,
+          "min": 0.14973242928634625,
+          "max": 0.16985278935454814,
+          "ci_low": 0.15384904808563538,
+          "ci_high": 0.1604412040374785,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 26.2,
+          "sd": 2.973961069759395,
+          "min": 22.0,
+          "max": 31.0,
+          "ci_low": 24.5,
+          "ci_high": 28.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.1393854208169623,
+          "sd": 0.003314549187599659,
+          "min": 0.13436462596781537,
+          "max": 0.14652786201679072,
+          "ci_low": 0.1375549164022832,
+          "ci_high": 0.1414514724067303,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.04052689674399078,
+          "sd": 0.0009637191026967355,
+          "min": 0.03906707954624137,
+          "max": 0.04260359153250516,
+          "ci_low": 0.040001778299413406,
+          "ci_high": 0.041140809659353975,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.4040723780885388,
+          "sd": 0.02244236925568747,
+          "min": 0.3769568809462973,
+          "max": 0.45105609610853914,
+          "ci_low": 0.39236804556105426,
+          "ci_high": 0.4188145862633278,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.06160804391989814,
+          "sd": 0.0034217396331604937,
+          "min": 0.057473802557616624,
+          "max": 0.068771550064488,
+          "ci_low": 0.05980550060564031,
+          "ci_high": 0.06379563694430497,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": -0.016999999999999238,
+          "sd": 0.02406010991015716,
+          "min": -0.050000000000005596,
+          "max": 0.029999999999996696,
+          "ci_low": -0.030999999999997696,
+          "ci_high": -0.00200000000000089,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 3.2,
+          "sd": 2.973961069759395,
+          "min": -1.0,
+          "max": 8.0,
+          "ci_low": 1.5,
+          "ci_high": 4.9,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.012588161730021905,
+          "sd": 0.003314549187599659,
+          "min": 0.007567366880874948,
+          "max": 0.019730602929850294,
+          "ci_low": 0.010752625417109581,
+          "ci_high": 0.014669280721497193,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.0036600609133948326,
+          "sd": 0.0009637191026967355,
+          "min": 0.0022002437156454294,
+          "max": 0.005736755701909221,
+          "ci_low": 0.003132714110666722,
+          "ci_high": 0.004266265003644525,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.053913306794501105,
+          "sd": 0.02244236925568747,
+          "min": 0.026797809652259585,
+          "max": 0.10089702481450141,
+          "ci_low": 0.04206864314394111,
+          "ci_high": 0.06848082745307335,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.008220045598204126,
+          "sd": 0.0034217396331604937,
+          "min": 0.00408580423592262,
+          "max": 0.015383551742793995,
+          "ci_low": 0.006443302065214563,
+          "ci_high": 0.010422000547559063,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 7,
+        "zero": 2,
+        "positive_degradation": 1
+      }
+    },
+    "c2c_only": {
+      "group": "component",
+      "fields": {
+        "c2c_rel_sigma": 0.008
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.96613,
+          "sd": 0.0003267686915507475,
+          "min": 0.9656,
+          "max": 0.9665,
+          "ci_low": 0.96593,
+          "ci_high": 0.9663102500000001,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": -0.03300000000000192,
+          "sd": 0.03267686915507475,
+          "min": -0.07000000000000339,
+          "max": 0.019999999999997797,
+          "ci_low": -0.051000000000003265,
+          "ci_high": -0.013000000000001899,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.15818145336537343,
+          "sd": 0.0003169478601224969,
+          "min": 0.1576050078194163,
+          "max": 0.15884302934827946,
+          "ci_low": 0.15800097292726226,
+          "ci_high": 0.15837833851857186,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 27.6,
+          "sd": 4.788875998951459,
+          "min": 21.0,
+          "max": 35.0,
+          "ci_low": 24.9,
+          "ci_high": 30.5,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.13920626118171456,
+          "sd": 0.00023143406640057003,
+          "min": 0.1389872654776181,
+          "max": 0.13978399965833385,
+          "ci_low": 0.139091546666942,
+          "ci_high": 0.1393566959414037,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.04047480532728578,
+          "sd": 6.729042719880044e-05,
+          "min": 0.0404111314061879,
+          "max": 0.04064278521678748,
+          "ci_low": 0.040441641208601345,
+          "ci_high": 0.04051818780512512,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.40738888969192055,
+          "sd": 0.001093360895114324,
+          "min": 0.4060672454349206,
+          "max": 0.4090096681264648,
+          "ci_low": 0.40674899066507,
+          "ci_high": 0.4080312591012431,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.06211370529048858,
+          "sd": 0.0001667023773442468,
+          "min": 0.061912197041355324,
+          "max": 0.062360821882452074,
+          "ci_low": 0.06201664669235545,
+          "ci_high": 0.06221193700298633,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": -0.03300000000000192,
+          "sd": 0.03267686915507475,
+          "min": -0.07000000000000339,
+          "max": 0.019999999999997797,
+          "ci_low": -0.052000000000002045,
+          "ci_high": -0.013000000000001899,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 4.6,
+          "sd": 4.788875998951458,
+          "min": -2.0,
+          "max": 12.0,
+          "ci_low": 1.9,
+          "ci_high": 7.5,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.012409002094774127,
+          "sd": 0.00023143406640057,
+          "min": 0.012190006390677688,
+          "max": 0.01298674057139343,
+          "ci_low": 0.012294228340531557,
+          "ci_high": 0.012558136869537348,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.0036079694966898368,
+          "sd": 6.729042719880044e-05,
+          "min": 0.003544295575591959,
+          "max": 0.0037759493861915377,
+          "ci_low": 0.003575056570638209,
+          "ci_high": 0.00365189377486903,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.05722981839788286,
+          "sd": 0.001093360895114324,
+          "min": 0.055908174140882894,
+          "max": 0.05885059683242705,
+          "ci_low": 0.05658351857144372,
+          "ci_high": 0.057877900760894184,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.00872570696879458,
+          "sd": 0.0001667023773442468,
+          "min": 0.00852419871966132,
+          "max": 0.00897282356075807,
+          "ci_low": 0.008628330819051096,
+          "ci_high": 0.008824533530547607,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 7,
+        "zero": 1,
+        "positive_degradation": 2
+      }
+    },
+    "read_noise_only": {
+      "group": "component",
+      "fields": {
+        "read_noise_rel_std": 0.0005
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.9626300000000001,
+          "sd": 0.0008807194029125455,
+          "min": 0.9614,
+          "max": 0.964,
+          "ci_low": 0.9621200000000002,
+          "ci_high": 0.96315,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": 0.3169999999999973,
+          "sd": 0.08807194029125455,
+          "min": 0.18000000000000238,
+          "max": 0.43999999999999595,
+          "ci_low": 0.26499999999999857,
+          "ci_high": 0.3669999999999962,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.6777756924784983,
+          "sd": 0.0019222906972491938,
+          "min": 0.6747320138592023,
+          "max": 0.6805843931922667,
+          "ci_low": 0.6766396156699744,
+          "ci_high": 0.6788713127804049,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 132.9,
+          "sd": 8.372574275573792,
+          "min": 121.0,
+          "max": 150.0,
+          "ci_low": 128.1,
+          "ci_high": 138.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.5143470770826098,
+          "sd": 0.0009040010293694742,
+          "min": 0.5130936976166484,
+          "max": 0.5155556235626678,
+          "ci_low": 0.5138037829591622,
+          "ci_high": 0.5148771594779962,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.14954857374124814,
+          "sd": 0.0002628420975377905,
+          "min": 0.1491841483953236,
+          "max": 0.14989996370815106,
+          "ci_low": 0.14939337413455037,
+          "ci_high": 0.14969978512302035,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.7501180021691245,
+          "sd": 0.008322128756963578,
+          "min": 1.7349572990965323,
+          "max": 1.7599623100004598,
+          "ci_low": 1.7450850886360807,
+          "ci_high": 1.7548470113940156,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.26683671685921173,
+          "sd": 0.0012688570210897135,
+          "min": 0.26452519716273765,
+          "max": 0.2683376572404942,
+          "ci_low": 0.26606339854162125,
+          "ci_high": 0.2675450251751691,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": 0.3169999999999973,
+          "sd": 0.08807194029125455,
+          "min": 0.18000000000000238,
+          "max": 0.43999999999999595,
+          "ci_low": 0.2649999999999997,
+          "ci_high": 0.36699999999999733,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 109.9,
+          "sd": 8.372574275573792,
+          "min": 98.0,
+          "max": 127.0,
+          "ci_low": 105.2,
+          "ci_high": 115.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.3875498179956695,
+          "sd": 0.0009040010293694742,
+          "min": 0.38629643852970796,
+          "max": 0.3887583644757274,
+          "ci_low": 0.38701299872899164,
+          "ci_high": 0.3880714033966453,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.11268173791065221,
+          "sd": 0.0002628420975377905,
+          "min": 0.11231731256472766,
+          "max": 0.11303312787755512,
+          "ci_low": 0.1125258791936648,
+          "ci_high": 0.11283305879747771,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.3999589308750866,
+          "sd": 0.008322128756963578,
+          "min": 1.3847982278024946,
+          "max": 1.409803238706422,
+          "ci_low": 1.3948614674298225,
+          "ci_high": 1.4047210448235061,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.21344871853751773,
+          "sd": 0.0012688570210897135,
+          "min": 0.21113719884104365,
+          "max": 0.2149496589188002,
+          "ci_low": 0.21266732165271968,
+          "ci_high": 0.21417396208102796,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 0,
+        "zero": 0,
+        "positive_degradation": 10
+      }
+    },
+    "iv_nonlinearity_only": {
+      "group": "component",
+      "fields": {
+        "iv_nonlinearity": 0.03
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.9663,
+          "sd": 0.0,
+          "min": 0.9663,
+          "max": 0.9663,
+          "ci_low": 0.9663,
+          "ci_high": 0.9663,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": -0.050000000000005596,
+          "sd": 0.0,
+          "min": -0.050000000000005596,
+          "max": -0.050000000000005596,
+          "ci_low": -0.050000000000005596,
+          "ci_high": -0.050000000000005596,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.2855893116886349,
+          "sd": 0.0,
+          "min": 0.2855893116886349,
+          "max": 0.2855893116886349,
+          "ci_low": 0.2855893116886349,
+          "ci_high": 0.2855893116886349,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 29.0,
+          "sd": 0.0,
+          "min": 29.0,
+          "max": 29.0,
+          "ci_low": 29.0,
+          "ci_high": 29.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.381287596250438,
+          "sd": 5.851389114294502e-17,
+          "min": 0.38128759625043807,
+          "max": 0.38128759625043807,
+          "ci_low": 0.381287596250438,
+          "ci_high": 0.381287596250438,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.11086097062688989,
+          "sd": 0.0,
+          "min": 0.11086097062688989,
+          "max": 0.11086097062688989,
+          "ci_low": 0.11086097062688989,
+          "ci_high": 0.11086097062688989,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.804166608330538,
+          "sd": 1.1702778228589004e-16,
+          "min": 0.8041666083305379,
+          "max": 0.8041666083305379,
+          "ci_low": 0.804166608330538,
+          "ci_high": 0.804166608330538,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.1226095482183333,
+          "sd": 1.4628472785736255e-17,
+          "min": 0.12260954821833328,
+          "max": 0.12260954821833328,
+          "ci_low": 0.1226095482183333,
+          "ci_high": 0.1226095482183333,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": -0.050000000000005596,
+          "sd": 0.0,
+          "min": -0.050000000000005596,
+          "max": -0.050000000000005596,
+          "ci_low": -0.050000000000005596,
+          "ci_high": -0.050000000000005596,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 6.0,
+          "sd": 0.0,
+          "min": 6.0,
+          "max": 6.0,
+          "ci_low": 6.0,
+          "ci_high": 6.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.25449033716349767,
+          "sd": 0.0,
+          "min": 0.25449033716349767,
+          "max": 0.25449033716349767,
+          "ci_low": 0.25449033716349767,
+          "ci_high": 0.25449033716349767,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.07399413479629394,
+          "sd": 1.4628472785736255e-17,
+          "min": 0.07399413479629395,
+          "max": 0.07399413479629395,
+          "ci_low": 0.07399413479629394,
+          "ci_high": 0.07399413479629394,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.45400753703650015,
+          "sd": 0.0,
+          "min": 0.45400753703650015,
+          "max": 0.45400753703650015,
+          "ci_low": 0.45400753703650015,
+          "ci_high": 0.45400753703650015,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.06922154989663928,
+          "sd": 0.0,
+          "min": 0.06922154989663928,
+          "max": 0.06922154989663928,
+          "ci_low": 0.06922154989663928,
+          "ci_high": 0.06922154989663928,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 10,
+        "zero": 0,
+        "positive_degradation": 0
+      }
+    },
+    "drift_only": {
+      "group": "component",
+      "fields": {
+        "drift_per_read": 0.0002
+      },
+      "n_replicates": 10,
+      "metrics": {
+        "accuracy": {
+          "n": 10,
+          "mean": 0.9661000000000002,
+          "sd": 2.340555645717801e-16,
+          "min": 0.9661,
+          "max": 0.9661,
+          "ci_low": 0.9661000000000002,
+          "ci_high": 0.9661000000000002,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_Q_pp": {
+          "n": 10,
+          "mean": -0.029999999999996696,
+          "sd": 0.0,
+          "min": -0.029999999999996696,
+          "max": -0.029999999999996696,
+          "ci_low": -0.029999999999996696,
+          "ci_high": -0.029999999999996696,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "logit_rmse_vs_float": {
+          "n": 10,
+          "mean": 0.38204016168057475,
+          "sd": 0.0,
+          "min": 0.38204016168057475,
+          "max": 0.38204016168057475,
+          "ci_low": 0.38204016168057475,
+          "ci_high": 0.38204016168057475,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "flips": {
+          "n": 10,
+          "mean": 27.0,
+          "sd": 0.0,
+          "min": 27.0,
+          "max": 27.0,
+          "ci_low": 27.0,
+          "ci_high": 27.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.4204742008826189,
+          "sd": 0.0,
+          "min": 0.4204742008826189,
+          "max": 0.4204742008826189,
+          "ci_low": 0.4204742008826189,
+          "ci_high": 0.4204742008826189,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.12225464057004307,
+          "sd": 1.4628472785736255e-17,
+          "min": 0.12225464057004308,
+          "max": 0.12225464057004308,
+          "ci_low": 0.12225464057004307,
+          "ci_high": 0.12225464057004307,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_abs": {
+          "n": 10,
+          "mean": 1.2930752490169177,
+          "sd": 0.0,
+          "min": 1.2930752490169177,
+          "max": 1.2930752490169177,
+          "ci_low": 1.2930752490169177,
+          "ci_high": 1.2930752490169177,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.1971523941082452,
+          "sd": 2.925694557147251e-17,
+          "min": 0.19715239410824523,
+          "max": 0.19715239410824523,
+          "ci_low": 0.1971523941082452,
+          "ci_high": 0.1971523941082452,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "paired_deltas_vs_quant_only": {
+        "extra_delta_Q_pp": {
+          "n": 10,
+          "mean": -0.029999999999996696,
+          "sd": 0.0,
+          "min": -0.029999999999996696,
+          "max": -0.029999999999996696,
+          "ci_low": -0.029999999999996696,
+          "ci_high": -0.029999999999996696,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_flips": {
+          "n": 10,
+          "mean": 4.0,
+          "sd": 0.0,
+          "min": 4.0,
+          "max": 4.0,
+          "ci_low": 4.0,
+          "ci_high": 4.0,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_abs": {
+          "n": 10,
+          "mean": 0.2936769417956785,
+          "sd": 0.0,
+          "min": 0.2936769417956785,
+          "max": 0.2936769417956785,
+          "ci_low": 0.2936769417956785,
+          "ci_high": 0.2936769417956785,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer1_p99_over_rms": {
+          "n": 10,
+          "mean": 0.08538780473944715,
+          "sd": 1.4628472785736255e-17,
+          "min": 0.08538780473944714,
+          "max": 0.08538780473944714,
+          "ci_low": 0.08538780473944715,
+          "ci_high": 0.08538780473944715,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_abs": {
+          "n": 10,
+          "mean": 0.9429161777228801,
+          "sd": 0.0,
+          "min": 0.9429161777228801,
+          "max": 0.9429161777228801,
+          "ci_low": 0.9429161777228801,
+          "ci_high": 0.9429161777228801,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        },
+        "delta_layer2_p99_over_rms": {
+          "n": 10,
+          "mean": 0.14376439578655126,
+          "sd": 2.925694557147251e-17,
+          "min": 0.14376439578655123,
+          "max": 0.14376439578655123,
+          "ci_low": 0.14376439578655126,
+          "ci_high": 0.14376439578655126,
+          "level": 0.95,
+          "n_resamples": 20000,
+          "method": "percentile bootstrap across independent simulated replicates"
+        }
+      },
+      "delta_Q_sign_counts": {
+        "negative_accuracy_gain": 10,
+        "zero": 0,
+        "positive_degradation": 0
+      }
+    }
+  },
+  "files": {
+    "replicates_csv": "results\\v0.3\\paired_ci_replicates.csv",
+    "summary_csv": "results\\v0.3\\paired_ci_summary.csv"
+  }
+}

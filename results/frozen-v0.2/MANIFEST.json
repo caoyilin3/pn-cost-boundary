@@ -1,0 +1,190 @@
+{
+  "release": "v0.2",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-21T14:25:37Z",
+  "frozen_at_local": "2026-12-21T22:25:37+08:00",
+  "provenance": "synthetic:PN-S1-illustrative-v0.1",
+  "evidence_note": "Synthetic S1 energy scenario, not measurements. Task accuracy for MNIST is on the real MNIST test split; energy is synthetic.",
+  "scope": "v0.2 controlled GEMV results, window decomposition, MNIST baseline result",
+  "frozen_document": {
+    "source_path": "results/README.md",
+    "snapshot_path": "README.md",
+    "source_sha256_at_freeze": "35322b13a80612e51ee7e15284102f2f06b81125121d3a7c1695403f9b1d8b1b",
+    "snapshot_sha256": "5201151a499c2e5e81d9e8efd34ed53a442dc701936722a8e907919a15e885ad",
+    "note": "Links were rewritten relative to the snapshot root; content otherwise unchanged."
+  },
+  "artifact_count": 27,
+  "artifacts": [
+    {
+      "original_path": "results/gemv_grid_sweep.csv",
+      "snapshot_path": "files/results/gemv_grid_sweep.csv",
+      "bytes": 28955,
+      "sha256": "ba477c53143d9dc84ca6bdfaadb303bfada172be630865eca5d537f5ae00fc26"
+    },
+    {
+      "original_path": "results/gemv_noise_sweep.csv",
+      "snapshot_path": "files/results/gemv_noise_sweep.csv",
+      "bytes": 15773,
+      "sha256": "3ef6e1f05f720ed53f477562f328574bd31eb06a7c0f285fc583bb4a2f8ab066"
+    },
+    {
+      "original_path": "results/gemv_sparsity_sweep.csv",
+      "snapshot_path": "files/results/gemv_sparsity_sweep.csv",
+      "bytes": 8160,
+      "sha256": "09223047dadbfd8bd963b14b3ae15b6b3160c41ed82066b6c75b495119b9db89"
+    },
+    {
+      "original_path": "results/gemv_summary.json",
+      "snapshot_path": "files/results/gemv_summary.json",
+      "bytes": 7269,
+      "sha256": "a0d7fde76a0427e99f23208d0f4a1b81282a292dd032592876834ba4ea606ae9"
+    },
+    {
+      "original_path": "results/window_decomposition.csv",
+      "snapshot_path": "files/results/window_decomposition.csv",
+      "bytes": 8490,
+      "sha256": "1e2d1a9d497510b76b90386651ab3ff5cdeff8c8b41e3a4d14c72251d0e1025c"
+    },
+    {
+      "original_path": "results/window_mechanism_summary.json",
+      "snapshot_path": "files/results/window_mechanism_summary.json",
+      "bytes": 3844,
+      "sha256": "9397aa42b5da79b19afa3a35273d817b2564dadc3e6540b299379c05e584528c"
+    },
+    {
+      "original_path": "results/mnist_mlp_checkpoint.npz",
+      "snapshot_path": "files/results/mnist_mlp_checkpoint.npz",
+      "bytes": 223063,
+      "sha256": "d9049b62fbbb5e0e7bfb08547c775b383eb808465470a2e6b0db564bcaa75dea"
+    },
+    {
+      "original_path": "results/mnist_mlp_results.json",
+      "snapshot_path": "files/results/mnist_mlp_results.json",
+      "bytes": 4137,
+      "sha256": "a12a6770186f1b58ffc5c711627f3638ca54d567de32d51213160a93f5b2a652"
+    },
+    {
+      "original_path": "results/mnist_training_history.json",
+      "snapshot_path": "files/results/mnist_training_history.json",
+      "bytes": 1233,
+      "sha256": "ddda17fd2ba250f254927c22dd300cf44bc388fb3f06281e4ffea5ef91b301b9"
+    },
+    {
+      "original_path": "figures/PN-E1-精度与转换预算边界.png",
+      "snapshot_path": "files/figures/PN-E1-精度与转换预算边界.png",
+      "bytes": 196996,
+      "sha256": "a9b015cef7697852a117aa112aec33afb0bf01b48baba24c88abb9d4adae8acf"
+    },
+    {
+      "original_path": "figures/PN-E2-稀疏性与阵列利用率.png",
+      "snapshot_path": "files/figures/PN-E2-稀疏性与阵列利用率.png",
+      "bytes": 257024,
+      "sha256": "eb864d891d3371095092be52a1b79010add7ed8fffc9d702fb4570fbe8aa458a"
+    },
+    {
+      "original_path": "figures/PN-E3-v0.2-阵列规模窗口机制.png",
+      "snapshot_path": "files/figures/PN-E3-v0.2-阵列规模窗口机制.png",
+      "bytes": 364513,
+      "sha256": "37d9c0a46920702d9fc05120181b51d733a2333e46826b33e2d12c61b1bbc02f"
+    },
+    {
+      "original_path": "pnmodel/accounting.py",
+      "snapshot_path": "files/pnmodel/accounting.py",
+      "bytes": 15400,
+      "sha256": "572f78587ca09ce9fdf97e97c5923901e28074eff85a5232782c37bd5aab0304"
+    },
+    {
+      "original_path": "pnmodel/crossbar.py",
+      "snapshot_path": "files/pnmodel/crossbar.py",
+      "bytes": 37508,
+      "sha256": "5e7c4e7d6ef3eabe9b0c20448e966cabbfefbc73fc79491ca2497c85fe07f6a6"
+    },
+    {
+      "original_path": "pnmodel/__init__.py",
+      "snapshot_path": "files/pnmodel/__init__.py",
+      "bytes": 658,
+      "sha256": "56e196bb39da39822de1e0aa7b12abdb4a6232d7d17ed6089961ffb933fb2c9e"
+    },
+    {
+      "original_path": "experiments/scenario.py",
+      "snapshot_path": "files/experiments/scenario.py",
+      "bytes": 2259,
+      "sha256": "7a98802249d085ca8c5706752a04f9604c6fed7edd98c28900c3d979bfa4bf30"
+    },
+    {
+      "original_path": "experiments/run_gemv_controls.py",
+      "snapshot_path": "files/experiments/run_gemv_controls.py",
+      "bytes": 12019,
+      "sha256": "673a2fd253c7586364cfcad83e5dbfc6a4fd5c13bccd07bea6cdd8b3dcb8f012"
+    },
+    {
+      "original_path": "experiments/run_mnist_mlp.py",
+      "snapshot_path": "files/experiments/run_mnist_mlp.py",
+      "bytes": 19307,
+      "sha256": "9ce84792ac98c929f9eb99785b18bf713f75e1119a87ed770f2fda4bc21d6d46"
+    },
+    {
+      "original_path": "experiments/make_gemv_figures.py",
+      "snapshot_path": "files/experiments/make_gemv_figures.py",
+      "bytes": 14350,
+      "sha256": "6b49dd0b2e32a4b74df9ab78d07f056421bc3b3afe85bc33e0325c683d041390"
+    },
+    {
+      "original_path": "experiments/window_analysis.py",
+      "snapshot_path": "files/experiments/window_analysis.py",
+      "bytes": 8043,
+      "sha256": "154c17f7de86c3c8e6af65d479aa5de9312ff6c9bb774d1cd6908bb0d2bcc86e"
+    },
+    {
+      "original_path": "experiments/make_window_figure.py",
+      "snapshot_path": "files/experiments/make_window_figure.py",
+      "bytes": 11191,
+      "sha256": "832dc12a22b761b481c36e717a8dadbc5c8a2a1a33d92e52163f51c23dac68a6"
+    },
+    {
+      "original_path": "figures/make_pn_f1.py",
+      "snapshot_path": "files/figures/make_pn_f1.py",
+      "bytes": 20215,
+      "sha256": "b3be9e276b1ef9994827ac2509a36c3583554732d30590b08b6806124887e85e"
+    },
+    {
+      "original_path": "experiments/__init__.py",
+      "snapshot_path": "files/experiments/__init__.py",
+      "bytes": 55,
+      "sha256": "d95cf386c04ae10fb4eba02446f40238a713235cc2bdfa4301547d8529fc8b30"
+    },
+    {
+      "original_path": "tests/test_accounting.py",
+      "snapshot_path": "files/tests/test_accounting.py",
+      "bytes": 10863,
+      "sha256": "5c275550fc7ba577cc6ce2562166c5dda92a8192cec4f0318d8ce375289785bf"
+    },
+    {
+      "original_path": "tests/test_crossbar.py",
+      "snapshot_path": "files/tests/test_crossbar.py",
+      "bytes": 19547,
+      "sha256": "bcbf8bac7237e309514e8c1effe0574d0c8a2bf1bd9313767576c34f7b5e5826"
+    },
+    {
+      "original_path": "requirements.txt",
+      "snapshot_path": "files/requirements.txt",
+      "bytes": 24,
+      "sha256": "b5163380c4282745de8f566dc79b0db9d020ae632b6170b92c3ab9f3d6e7a4e7"
+    },
+    {
+      "original_path": "experiments/freeze_v0_2.py",
+      "snapshot_path": "files/experiments/freeze_v0_2.py",
+      "bytes": 9104,
+      "sha256": "2c709987538c5a67a4b17c4437aaebb3017399106f43515f15a2f3c6e9299c29"
+    }
+  ],
+  "post_freeze_not_included": [
+    "results/mnist_ablation_results.json",
+    "results/mnist_ablation_conditions.csv",
+    "figures/PN-E4-MNIST消融与误差归因.png",
+    "experiments/run_mnist_ablation.py",
+    "experiments/make_mnist_ablation_figure.py"
+  ],
+  "verification_command": "python -m experiments.freeze_v0_2 --check",
+  "verification_scope": "Default --check verifies this snapshot against its manifest; --check-live also verifies the live copies of all v0.2 data, figures and code."
+}

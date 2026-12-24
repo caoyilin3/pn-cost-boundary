@@ -1,0 +1,760 @@
+{
+  "warning": "v0.3 S1 synthetic simulation; no stochastic/nonlinear device noise in this sweep. Mass-fabricated zero masks are nested per shape/mode. Not a chip measurement.",
+  "provenance": "synthetic:PN-S1-illustrative-v0.1",
+  "design": {
+    "shapes": [
+      "128x32",
+      "256x64",
+      "512x128"
+    ],
+    "sparsities": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "range_scales": [
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "modes": [
+      "input_random_zero",
+      "weight_random_zero",
+      "weight_columns_zero",
+      "weight_rows_zero"
+    ],
+    "dac_bits": 10,
+    "adc_bits": 10,
+    "digital_bits": 12,
+    "output_bits": 16,
+    "quality_threshold_relative_l2": 0.01,
+    "range_rule": "adc_range = output_range = v0.2 base_range * scale; base_range = max(64, 8*sqrt(rows/3))",
+    "seeds": {
+      "shape_data": "default_rng(90000 + shape_index)",
+      "masks": "default_rng(95000 + 1000*shape_index + 100*mode_index)",
+      "run": "3100000 + 100000*shape_index + 10000*(mode_index+1) + 100*level_index + range_index"
+    },
+    "mask_making": "For random modes, one random score array gives nested zero masks as s grows; for column/row modes a permutation gives nested whole-column/row zeros.",
+    "baseline": "Dense transfer for dense/input-zero variants; CSR transfer for weight-sparse variants; skip zero MACs."
+  },
+  "rows": 255,
+  "quality_summary": "largest passing sparsity per shape/mode/range is retained in quality_windows",
+  "quality_windows": {
+    "128x32": {
+      "0.125": {
+        "dense": [],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.25": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.5": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          }
+        ]
+      },
+      "1.0": {
+        "dense": [],
+        "input_random_zero": [],
+        "weight_random_zero": [],
+        "weight_columns_zero": [],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          }
+        ]
+      },
+      "2.0": {
+        "dense": [],
+        "input_random_zero": [],
+        "weight_random_zero": [],
+        "weight_columns_zero": [],
+        "weight_rows_zero": []
+      }
+    },
+    "256x64": {
+      "0.125": {
+        "dense": [],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.25": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.5": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          }
+        ]
+      },
+      "1.0": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          }
+        ]
+      },
+      "2.0": {
+        "dense": [],
+        "input_random_zero": [],
+        "weight_random_zero": [],
+        "weight_columns_zero": [],
+        "weight_rows_zero": []
+      }
+    },
+    "512x128": {
+      "0.125": {
+        "dense": [],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.25": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.9
+          }
+        ]
+      },
+      "0.5": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.75
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.75
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": [
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_rows_zero",
+            "sparsity": 0.75
+          }
+        ]
+      },
+      "1.0": {
+        "dense": [
+          {
+            "mode": "dense",
+            "sparsity": 0.0
+          }
+        ],
+        "input_random_zero": [
+          {
+            "mode": "input_random_zero",
+            "sparsity": 0.25
+          }
+        ],
+        "weight_random_zero": [
+          {
+            "mode": "weight_random_zero",
+            "sparsity": 0.25
+          }
+        ],
+        "weight_columns_zero": [
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.25
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.5
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.75
+          },
+          {
+            "mode": "weight_columns_zero",
+            "sparsity": 0.9
+          }
+        ],
+        "weight_rows_zero": []
+      },
+      "2.0": {
+        "dense": [],
+        "input_random_zero": [],
+        "weight_random_zero": [],
+        "weight_columns_zero": [],
+        "weight_rows_zero": []
+      }
+    }
+  },
+  "files": {
+    "points_csv": "results\\v0.3\\sparsity_grid.csv"
+  }
+}

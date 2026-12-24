@@ -1,0 +1,518 @@
+{
+  "warning": "POST-FREEZE ABLATION, NOT PART OF THE FROZEN v0.2 BUNDLE. Task accuracy is measured on the actual MNIST test split; all energy is the S1 synthetic scenario.",
+  "status": "post-freeze addendum, 2026-12-21",
+  "provenance": "synthetic:PN-S1-illustrative-v0.1",
+  "reference": {
+    "accuracy_float": 0.9658,
+    "model": "784-64-10 ReLU MLP; biases kept in float",
+    "dataset": "MNIST 60k train / 10k test; centered to [-1,1]",
+    "checkpoint": "results\\mnist_mlp_checkpoint.npz",
+    "v02_calibrated_ranges": {
+      "input_range_1": 1.0,
+      "weight_range_1": 0.5658124685287476,
+      "adc_range_1": 23.117681441360574,
+      "input_range_2": 21.470937459198492,
+      "weight_range_2": 0.8687180280685425,
+      "adc_range_2": 30.732412780635478,
+      "calibration_samples": 2000,
+      "calibration_quantile": 0.9999,
+      "calibration_margin": 1.05
+    },
+    "v02_nominal_accuracy": 0.9658,
+    "v02_nominal_logit_rmse": 0.1395672902035952
+  },
+  "ablation_design": {
+    "base": "v0.2 8-bit path (input/weight/DAC/ADC/output all 8-bit), no stochastic or nonlinear terms",
+    "increment_rule": "Every main condition adds only the named fields to that base.",
+    "strong_noise_values": {
+      "d2d_rel_sigma": 0.008,
+      "c2c_rel_sigma": 0.008,
+      "read_noise_rel_std": 0.0005,
+      "iv_nonlinearity": 0.03,
+      "drift_per_read": 0.0002
+    },
+    "drift_semantics": "In crossbar_gemv, each pass b in a 250-sample chunk uses conductance multiplier max(0, 1 - drift_per_read * (read_index + b)); run_gemv starts read_index=0 for each chunk, so drift resets at chunk boundaries. D2D is fixed within a run_gemv call but resampled for each chunk because the seed is 10000+chunk_start. This mirrors v0.2 prediction convention; it is not a calibrated retention model.",
+    "seed_convention": {
+      "layer1": "run_gemv seed = 10000 + chunk_start (chunk_start=0,250,...,9750)",
+      "layer2": "run_gemv seed = 10000 + chunk_start + 1",
+      "energy_batch": "first 100 test images, energy_for_batch seed=123 (layer1), 124 (layer2)",
+      "training": "seed=42, 10 epochs, all as in v0.2 checkpoint"
+    },
+    "p99_definition": "P99 of elementwise absolute error against the float64 reference layer activation (layer1 = post-ReLU hidden, layer2 = logits including bias), over all 10000 test samples x units; numpy.quantile(...,0.99), linear interpolation. Normalized P99 divides by float64 RMS of the same layer output.",
+    "delta_Q_definition": "accuracy_float - accuracy_condition; positive means degradation."
+  },
+  "conditions": [
+    {
+      "id": "quant_only",
+      "label": "8-bit 量化基座（无随机/非线性）",
+      "group": "main_base",
+      "fields": {},
+      "metrics": {
+        "accuracy": 0.9658,
+        "delta_Q": 0.0,
+        "delta_Q_percentage_points": 0.0,
+        "logit_rmse_vs_float": 0.1395672902035952,
+        "prediction_disagreements_vs_float": 23,
+        "layer1_hidden": {
+          "p99_abs": 0.12679725908694042,
+          "p99_abs_over_float_rms": 0.03686683583059594,
+          "rmse": 0.039916270513510946,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.3501590712940377,
+          "p99_abs_over_float_rms": 0.053387998321694004,
+          "rmse": 0.1395672902035952,
+          "max_abs": 3.6308761945055297,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "d2d_c2c",
+      "label": "只加 D2D + C2C",
+      "group": "main_group",
+      "fields": {
+        "d2d_rel_sigma": 0.008,
+        "c2c_rel_sigma": 0.008
+      },
+      "metrics": {
+        "accuracy": 0.9661,
+        "delta_Q": -0.00029999999999996696,
+        "delta_Q_percentage_points": -0.029999999999996696,
+        "logit_rmse_vs_float": 0.17563798490955995,
+        "prediction_disagreements_vs_float": 30,
+        "layer1_hidden": {
+          "p99_abs": 0.15079664883169458,
+          "p99_abs_over_float_rms": 0.04384475923466318,
+          "rmse": 0.04538411082864546,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.4599570034916801,
+          "p99_abs_over_float_rms": 0.07012865221430963,
+          "rmse": 0.17563798490955995,
+          "max_abs": 3.3888886922958026,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "read_nl_drift",
+      "label": "只加读出噪声 + 非线性 + 漂移",
+      "group": "main_group",
+      "fields": {
+        "read_noise_rel_std": 0.0005,
+        "iv_nonlinearity": 0.03,
+        "drift_per_read": 0.0002
+      },
+      "metrics": {
+        "accuracy": 0.9625,
+        "delta_Q": 0.0032999999999999696,
+        "delta_Q_percentage_points": 0.32999999999999696,
+        "logit_rmse_vs_float": 0.7111826151230011,
+        "prediction_disagreements_vs_float": 151,
+        "layer1_hidden": {
+          "p99_abs": 0.5496523485095052,
+          "p99_abs_over_float_rms": 0.159813729747164,
+          "rmse": 0.15521586841441587,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 1.8450179446682564,
+          "p99_abs_over_float_rms": 0.2813059063968377,
+          "rmse": 0.7111826151230011,
+          "max_abs": 3.8728636967152585,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "all",
+      "label": "五类非理想性全部同开",
+      "group": "main_group",
+      "fields": {
+        "d2d_rel_sigma": 0.008,
+        "c2c_rel_sigma": 0.008,
+        "read_noise_rel_std": 0.0005,
+        "iv_nonlinearity": 0.03,
+        "drift_per_read": 0.0002
+      },
+      "metrics": {
+        "accuracy": 0.9641,
+        "delta_Q": 0.0017000000000000348,
+        "delta_Q_percentage_points": 0.17000000000000348,
+        "logit_rmse_vs_float": 0.7175534105574468,
+        "prediction_disagreements_vs_float": 154,
+        "layer1_hidden": {
+          "p99_abs": 0.5543267092888964,
+          "p99_abs_over_float_rms": 0.16117281978355535,
+          "rmse": 0.1566979691032853,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 1.8716484390434982,
+          "p99_abs_over_float_rms": 0.2853662004333655,
+          "rmse": 0.7175534105574468,
+          "max_abs": 3.208552740448317,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "d2d_only",
+      "label": "仅 D2D",
+      "group": "component",
+      "fields": {
+        "d2d_rel_sigma": 0.008
+      },
+      "metrics": {
+        "accuracy": 0.966,
+        "delta_Q": -0.00019999999999997797,
+        "delta_Q_percentage_points": -0.019999999999997797,
+        "logit_rmse_vs_float": 0.15918045782387308,
+        "prediction_disagreements_vs_float": 30,
+        "layer1_hidden": {
+          "p99_abs": 0.1394132427026533,
+          "p99_abs_over_float_rms": 0.04053498607415179,
+          "rmse": 0.04277125874360161,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.4125599309316083,
+          "p99_abs_over_float_rms": 0.06290212279458356,
+          "rmse": 0.15918045782387308,
+          "max_abs": 3.8728636967152585,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "c2c_only",
+      "label": "仅 C2C",
+      "group": "component",
+      "fields": {
+        "c2c_rel_sigma": 0.008
+      },
+      "metrics": {
+        "accuracy": 0.966,
+        "delta_Q": -0.00019999999999997797,
+        "delta_Q_percentage_points": -0.019999999999997797,
+        "logit_rmse_vs_float": 0.1578806049508897,
+        "prediction_disagreements_vs_float": 25,
+        "layer1_hidden": {
+          "p99_abs": 0.13906886102760496,
+          "p99_abs_over_float_rms": 0.040434855655178244,
+          "rmse": 0.04268091060001846,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.4061375675063439,
+          "p99_abs_over_float_rms": 0.061922918895903456,
+          "rmse": 0.1578806049508897,
+          "max_abs": 3.8728636967152585,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "read_noise_only",
+      "label": "仅读出噪声",
+      "group": "component",
+      "fields": {
+        "read_noise_rel_std": 0.0005
+      },
+      "metrics": {
+        "accuracy": 0.9627,
+        "delta_Q": 0.0030999999999999917,
+        "delta_Q_percentage_points": 0.30999999999999917,
+        "logit_rmse_vs_float": 0.6810165774745208,
+        "prediction_disagreements_vs_float": 141,
+        "layer1_hidden": {
+          "p99_abs": 0.5144464476259736,
+          "p99_abs_over_float_rms": 0.14957746614424616,
+          "rmse": 0.14568624781588158,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 1.7403286864166811,
+          "p99_abs_over_float_rms": 0.26534416100158237,
+          "rmse": 0.6810165774745208,
+          "max_abs": 4.1148511989249865,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "iv_nonlinearity_only",
+      "label": "仅 I–V 非线性",
+      "group": "component",
+      "fields": {
+        "iv_nonlinearity": 0.03
+      },
+      "metrics": {
+        "accuracy": 0.9663,
+        "delta_Q": -0.000500000000000056,
+        "delta_Q_percentage_points": -0.050000000000005596,
+        "logit_rmse_vs_float": 0.2855893116886349,
+        "prediction_disagreements_vs_float": 29,
+        "layer1_hidden": {
+          "p99_abs": 0.38128759625043807,
+          "p99_abs_over_float_rms": 0.11086097062688989,
+          "rmse": 0.11042672046815638,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.8041666083305379,
+          "p99_abs_over_float_rms": 0.12260954821833328,
+          "rmse": 0.2855893116886349,
+          "max_abs": 3.8728636967152585,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    },
+    {
+      "id": "drift_only",
+      "label": "仅漂移",
+      "group": "component",
+      "fields": {
+        "drift_per_read": 0.0002
+      },
+      "metrics": {
+        "accuracy": 0.9661,
+        "delta_Q": -0.00029999999999996696,
+        "delta_Q_percentage_points": -0.029999999999996696,
+        "logit_rmse_vs_float": 0.38204016168057475,
+        "prediction_disagreements_vs_float": 27,
+        "layer1_hidden": {
+          "p99_abs": 0.4204742008826189,
+          "p99_abs_over_float_rms": 0.12225464057004308,
+          "rmse": 0.1046941051509562,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 1.2930752490169177,
+          "p99_abs_over_float_rms": 0.19715239410824523,
+          "rmse": 0.38204016168057475,
+          "max_abs": 3.6308761945055297,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 6399502.23104,
+        "digital_total": 3276255.2,
+        "ratio_analog_over_digital": 1.9532978478111227,
+        "chi_C": 2.795637278215854,
+        "analog_components": {
+          "act": 50816.0,
+          "move": 1476013.056,
+          "conv": 4862600.0,
+          "wr": 0.0,
+          "oh": 10000.0,
+          "setup_amortized": 73.17504000000001
+        }
+      }
+    }
+  ],
+  "energy_check": {
+    "all_main_analog_totals_pj": [
+      6399502.23104,
+      6399502.23104,
+      6399502.23104,
+      6399502.23104
+    ],
+    "max_minus_min_pj": 0.0,
+    "conclusion": "Energy is invariant to all non-ideality switches in v0.2; 1.95x is not from them."
+  },
+  "energy_attribution": {
+    "source": "results/mnist_mlp_results.json (frozen v0.2), batch=100, R=1000, static inference",
+    "analog_total_pj": 6399502.23104,
+    "digital_total_pj": 3276255.2,
+    "ratio_analog_over_digital": 1.9532978478111227,
+    "delta_total_pj": 3123247.03104,
+    "delta_terms_pj": {
+      "conversion_plus": 4862600.0,
+      "act_saving": 927183.2000000001,
+      "move_saving": 812242.9439999999,
+      "write_difference": 0.0,
+      "oh_difference": 0.0,
+      "setup_amortized_difference": 73.17504000000001
+    },
+    "analog_components_pj": {
+      "act": 50816.0,
+      "move": 1476013.056,
+      "conv": 4862600.0,
+      "wr": 0.0,
+      "oh": 10000.0,
+      "setup_amortized": 73.17504000000001
+    },
+    "conversion_share_of_analog": 0.7598403476468147,
+    "reading": "E_conv adds +4,862,600 pJ; lower E_act and E_mov save 927,183.2 and 812,242.944 pJ; setup adds 73.175 pJ; net extra is 3,123,247.031 pJ, giving ratio 1.953... Toggling D2D/C2C/read noise/nonlinearity/drift changes no energy term in v0.2."
+  },
+  "supplemental_conditions": [
+    {
+      "id": "dac_adc_only_hp",
+      "label": "只留 DAC/ADC 8-bit（数字输入/权重/输出 24-bit，无随机项）",
+      "group": "quality_isolation_high_precision_ports",
+      "note": "Changes port precision, so its energy is not the v0.2 1.95x architecture.",
+      "fields": {
+        "input_bits": 24,
+        "weight_bits": 24,
+        "output_bits": 24,
+        "dac_bits": 8,
+        "adc_bits": 8
+      },
+      "metrics": {
+        "accuracy": 0.9662,
+        "delta_Q": -0.00039999999999995595,
+        "delta_Q_percentage_points": -0.039999999999995595,
+        "logit_rmse_vs_float": 0.12426401295081936,
+        "prediction_disagreements_vs_float": 19,
+        "layer1_hidden": {
+          "p99_abs": 0.08896594986864131,
+          "p99_abs_over_float_rms": 0.02586722372343491,
+          "rmse": 0.03432300896436424,
+          "max_abs": 4.67434997614658,
+          "float_rms": 3.439331210022392
+        },
+        "layer2_logits": {
+          "p99_abs": 0.3048363146558617,
+          "p99_abs_over_float_rms": 0.04647773537636648,
+          "rmse": 0.12426401295081936,
+          "max_abs": 3.8728652544619875,
+          "float_rms": 6.558760064090134
+        }
+      },
+      "energy_batch100_pj": {
+        "analog_total": 9351528.343039999,
+        "digital_total": 7883536.0,
+        "ratio_analog_over_digital": 1.1862098864063029,
+        "chi_C": 1.4324483096095537
+      }
+    }
+  ],
+  "files": {
+    "conditions_csv": "results\\mnist_ablation_conditions.csv"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "warning": "Synthetic energy scenario S1; not measured hardware. Task-quality validation only.",
+  "dataset": "MNIST IDX (60k train / 10k test)",
+  "model": "784-64-10 ReLU MLP; float biases kept in digital domain",
+  "hidden_units": 64,
+  "epochs": 10,
+  "seed": 42,
+  "training_history": {
+    "hidden": 64,
+    "epochs": 10,
+    "batch_size": 128,
+    "seed": 42,
+    "seconds": 6.152363538742065,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.43637601656850045,
+        "test2000_accuracy": 0.901
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.24783943981335269,
+        "test2000_accuracy": 0.916
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.19748776031839857,
+        "test2000_accuracy": 0.941
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.16763135324437795,
+        "test2000_accuracy": 0.9325
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.14743035947968597,
+        "test2000_accuracy": 0.9455
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.12941156675647322,
+        "test2000_accuracy": 0.9495
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.11773583601484346,
+        "test2000_accuracy": 0.946
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.10919513248409579,
+        "test2000_accuracy": 0.9485
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.1000582656048895,
+        "test2000_accuracy": 0.956
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.09485362573868453,
+        "test2000_accuracy": 0.9555
+      }
+    ]
+  },
+  "accuracy_float": 0.9658,
+  "accuracy_digital_pipeline": 0.9658,
+  "accuracy_analog_8bit": 0.9658,
+  "digital_pipeline_vs_float": {
+    "accuracy": 0.9658,
+    "logit_rmse_vs_float": 0.1395672902035952,
+    "prediction_disagreements_vs_float": 23
+  },
+  "analog_8bit_vs_float": {
+    "accuracy": 0.9658,
+    "logit_rmse_vs_float": 0.1395672902035952,
+    "prediction_disagreements_vs_float": 23
+  },
+  "analog_mild_noise_vs_float": {
+    "accuracy": 0.9658,
+    "logit_rmse_vs_float": 0.2012021682669344,
+    "prediction_disagreements_vs_float": 41
+  },
+  "analog_strong_noise_vs_float": {
+    "accuracy": 0.9638,
+    "logit_rmse_vs_float": 0.7320912222917991,
+    "prediction_disagreements_vs_float": 153
+  },
+  "accuracy_drop_float_to_analog": 0.0,
+  "accuracy_drop_digital_to_analog": 0.0,
+  "calibrated_ranges": {
+    "input_range_1": 1.0,
+    "weight_range_1": 0.5658124685287476,
+    "adc_range_1": 23.117681441360574,
+    "input_range_2": 21.470937459198492,
+    "weight_range_2": 0.8687180280685425,
+    "adc_range_2": 30.732412780635478,
+    "calibration_samples": 2000,
+    "calibration_quantile": 0.9999,
+    "calibration_margin": 1.05
+  },
+  "energy_batch_size": 100,
+  "energy_R": 1000,
+  "energy_analog_per_batch_pj": 6399502.23104,
+  "energy_digital_per_batch_pj": 3276255.2,
+  "energy_analog_per_sample_pj": 63995.0223104,
+  "energy_digital_per_sample_pj": 32762.552000000003,
+  "conversion_headroom_per_batch_pj": 1739352.9689600002,
+  "chi_C": 2.795637278215854,
+  "net_win": false,
+  "energy_analog_noisy_per_batch_pj": 6399502.23104,
+  "energy_analog_components_per_batch_pj": {
+    "act": 50816.0,
+    "move": 1476013.056,
+    "conv": 4862600.0,
+    "write": 0.0,
+    "oh": 10000.0,
+    "setup_amortized": 73.17504000000001
+  },
+  "energy_digital_components_per_batch_pj": {
+    "act": 977999.2000000001,
+    "move": 2288256.0,
+    "conv": 0.0,
+    "write": 0.0,
+    "oh": 10000.0,
+    "setup_amortized": 0.0
+  },
+  "noise_settings": {
+    "mild": {
+      "d2d_rel_sigma": 0.002,
+      "c2c_rel_sigma": 0.002,
+      "read_noise_rel_std": 0.0001,
+      "iv_nonlinearity": 0.005
+    },
+    "strong": {
+      "d2d_rel_sigma": 0.008,
+      "c2c_rel_sigma": 0.008,
+      "read_noise_rel_std": 0.0005,
+      "iv_nonlinearity": 0.03
+    },
+    "energy_note": "Noise changes numerical quality, not E_conv in this v0.2 model."
+  },
+  "energy_provenance": "synthetic:PN-S1-illustrative-v0.1"
+}
