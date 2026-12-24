@@ -4,17 +4,18 @@
 >
 > **证据等级：合成情景 S1，不是实测芯片。** 所有受控 GEMV 能耗数字都由 `experiments/scenario.py` 的假设参数算出；MNIST 的任务准确率来自真实测试集，其能耗仍是 S1 合成数。结果用来测试仿真器和定位模型内部边界，不能引用为某款芯片、器件或工艺的真实能效，也不能外推为 P1/P2 已被实证确认。
 
-复现环境为带 NumPy 与 Pillow 的 DSH Python（默认 `python` 没有这两个包）：
+依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
 
-```powershell
-$py = 'C:\Users\dell\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
-& $py -m unittest discover -s tests -v
-& $py -m experiments.run_gemv_controls
-& $py -m experiments.make_gemv_figures
-& $py -m experiments.run_mnist_mlp
+```bash
+pip install -r requirements.txt
+
+python -m unittest discover -s tests -v
+python -m experiments.run_gemv_controls
+python -m experiments.make_gemv_figures
+python -m experiments.run_mnist_mlp
 # 由冻结扫描派生窗口机制数据与图（不重跑仿真）：
-& $py -m experiments.window_analysis
-& $py -m experiments.make_window_figure
+python -m experiments.window_analysis
+python -m experiments.make_window_figure
 ```
 
 ## 0. 冻结登记与完整配置
@@ -288,7 +289,7 @@ $py = 'C:\Users\dell\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\p
 | `mnist_ablation_results.json` | 完整消融定义、逐层误差统计、9 条件能耗不变量检查、1.953× 的逐项归因、种子与漂移语义 |
 | `figures/PN-E4-MNIST消融与误差归因.png` | 分组 P99、单因子 P99/ΔQ、能耗归因瀑布图；带 `SYNTHETIC ENERGY` 标牌 |
 
-复现：`& $py -m experiments.run_mnist_ablation`，然后 `& $py -m experiments.make_mnist_ablation_figure`。该脚本读取 v0.2 checkpoint 与校准范围，仅写冻结后新增文件，不改 v0.2 数据文件。
+复现：`python -m experiments.run_mnist_ablation`，然后 `python -m experiments.make_mnist_ablation_figure`。该脚本读取 v0.2 checkpoint 与校准范围，仅写冻结后新增文件，不改 v0.2 数据文件。
 
 ## 8. v0.3 冻结后分析（不入 v0.2 快照）
 

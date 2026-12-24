@@ -1,6 +1,6 @@
-# Post-von Neumann 架构
+# pn-cost-boundary
 
-**从数据搬运瓶颈到存算融合的形式化框架**
+**Post-von Neumann 候选的形式化代价边界评估框架**
 
 本框架不主张取代存储程序式架构；它评估的是异构系统中哪些工作负载/算子从 F0 迁到 F1–F3，以及代价是否闭合。
 
@@ -26,32 +26,33 @@ v0.2 的结果已于 2026-12-21 冻结（快照与逐文件哈希在 `results/fr
 
 ## 可运行内容
 
-默认 `python` 没有 NumPy/Pillow；以下使用 DSH 运行时：
+依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
 
-```powershell
-$py = 'C:\Users\dell\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
-& $py -m unittest discover -s tests -v
-& $py -m experiments.run_gemv_controls
-& $py -m experiments.make_gemv_figures
-& $py -m experiments.run_mnist_mlp
-& $py -m experiments.window_analysis
-& $py -m experiments.make_window_figure
-& $py -m experiments.run_mnist_ablation
-& $py -m experiments.make_mnist_ablation_figure
-& $py -m experiments.freeze_v0_2 --check
+```bash
+pip install -r requirements.txt
 
-# v0.3 冻结后分析（配对 CI 约 9 分钟；PN-E5–E8）
-& $py -m experiments.run_v03_paired_ci
-& $py -m experiments.derive_v03_contrasts
-& $py -m experiments.run_v03_coupling
-& $py -m experiments.run_v03_p3
-& $py -m experiments.run_v03_sparsity
-& $py -m experiments.run_v03_literature_anchor
-& $py -m experiments.make_v03_paired_ci_figure
-& $py -m experiments.make_v03_coupling_figure
-& $py -m experiments.make_v03_sparsity_figure
-& $py -m experiments.make_v03_p3_figure
-& $py -m experiments.freeze_v0_3 --check --check-live
+python -m unittest discover -s tests -v
+python -m experiments.run_gemv_controls
+python -m experiments.make_gemv_figures
+python -m experiments.run_mnist_mlp
+python -m experiments.window_analysis
+python -m experiments.make_window_figure
+python -m experiments.run_mnist_ablation
+python -m experiments.make_mnist_ablation_figure
+python -m experiments.freeze_v0_2 --check
+
+# v0.3（配对 CI 约 9 分钟）
+python -m experiments.run_v03_paired_ci
+python -m experiments.derive_v03_contrasts
+python -m experiments.run_v03_coupling
+python -m experiments.run_v03_p3
+python -m experiments.run_v03_sparsity
+python -m experiments.run_v03_literature_anchor
+python -m experiments.make_v03_paired_ci_figure
+python -m experiments.make_v03_coupling_figure
+python -m experiments.make_v03_sparsity_figure
+python -m experiments.make_v03_p3_figure
+python -m experiments.freeze_v0_3 --check --check-live
 ```
 
 - `pnmodel/accounting.py`：能量/延迟账本、只降低搬运时的上界、转换预算、融合向量，以及带 `event_id/domain/boundary/event_type` 且拒绝重复事件的 `EventLedger`。
@@ -107,3 +108,7 @@ $py = 'C:\Users\dell\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\p
 **冻结后的理论文档修订：** 2026-12-23 冻结后，[02｜四条理论支柱](02-四条理论支柱.md) 的 live 版本按正式论文骨架扩展，并修正了 DAC/ADC 参考能量符号与引理条件。v0.3 快照中对应文档副本保持原样，详见 [ERRATA-v0.3.md](ERRATA-v0.3.md)。这只涉及 live 文档；v0.3 的代码/数据/图未变，v0.3 冻结链未被改写。
 
 **v0.4 目前不开启。** 下一步优先是公开参数 sensitivity / 联合参数卡与提交论文；不要为了把 S1 拟合得更漂亮而开版本。暂无可用的 T4 实测资源时，定位明确停在“形式化评估框架 + 可复现仿真边界分析（T2/T3）”，不硬冲芯片能效排名。详见 [02 理论骨架](02-四条理论支柱.md) §8 与 [WORKFLOW.md](WORKFLOW.md)。
+
+---
+
+**许可：** 代码与实验脚本：Apache License 2.0（见 [LICENSE](LICENSE)）；理论文档与报告：CC BY 4.0（见 [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)）。

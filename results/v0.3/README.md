@@ -180,24 +180,27 @@ K=256,N=64，B=1，ADC/DAC=10，输入/权重 12 bit，输出 16 bit，R=1000 �
 
 ## 6. 本轮新增文件与复现
 
-```powershell
-$py = 'C:\Users\dell\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
+
+```bash
+pip install -r requirements.txt
+
 # v0.3 主体（配对 CI 约 9 分钟；可后台）
-& $py -m experiments.run_v03_paired_ci
-& $py -m experiments.derive_v03_contrasts
-& $py -m experiments.run_v03_coupling
-& $py -m experiments.run_v03_p3
-& $py -m experiments.run_v03_sparsity
-& $py -m experiments.run_v03_literature_anchor
+python -m experiments.run_v03_paired_ci
+python -m experiments.derive_v03_contrasts
+python -m experiments.run_v03_coupling
+python -m experiments.run_v03_p3
+python -m experiments.run_v03_sparsity
+python -m experiments.run_v03_literature_anchor
 # 图
-& $py -m experiments.make_v03_paired_ci_figure
-& $py -m experiments.make_v03_coupling_figure
-& $py -m experiments.make_v03_sparsity_figure
-& $py -m experiments.make_v03_p3_figure
+python -m experiments.make_v03_paired_ci_figure
+python -m experiments.make_v03_coupling_figure
+python -m experiments.make_v03_sparsity_figure
+python -m experiments.make_v03_p3_figure
 # 回归与冻结校验
-& $py -m unittest discover -s tests -v
-& $py -m experiments.freeze_v0_2 --check --check-live
-& $py -m experiments.freeze_v0_3 --check --check-live
+python -m unittest discover -s tests -v
+python -m experiments.freeze_v0_2 --check --check-live
+python -m experiments.freeze_v0_3 --check --check-live
 ```
 
 - 新增模块：`pnmodel/instances.py`、`pnmodel/policy.py`、`pnmodel/stats.py`；新增实验脚本均在 `experiments/run_v03_*.py`、`make_v03_*_figure.py`、`derive_v03_contrasts.py`。
