@@ -180,7 +180,7 @@ K=256,N=64，B=1，ADC/DAC=10，输入/权重 12 bit，输出 16 bit，R=1000 �
 
 ## 6. 本轮新增文件与复现
 
-依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
+在装有 NumPy/Pillow 的 Python 环境中运行以下命令（还没有环境时，请先创建/激活自己的环境，再执行 `pip install -r requirements.txt`）：
 
 ```bash
 pip install -r requirements.txt

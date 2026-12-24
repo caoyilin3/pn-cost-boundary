@@ -26,7 +26,7 @@ v0.2 的结果已于 2026-12-21 冻结（快照与逐文件哈希在 `results/fr
 
 ## 可运行内容
 
-依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
+在装有 NumPy/Pillow 的 Python 环境中运行以下命令（还没有环境时，请先创建/激活自己的环境，再执行 `pip install -r requirements.txt`）：
 
 ```bash
 pip install -r requirements.txt
@@ -57,7 +57,7 @@ python -m experiments.freeze_v0_3 --check --check-live
 
 - `pnmodel/accounting.py`：能量/延迟账本、只降低搬运时的上界、转换预算、融合向量，以及带 `event_id/domain/boundary/event_type` 且拒绝重复事件的 `EventLedger`。
 - `pnmodel/crossbar.py`：`CrossbarConfig`、量化器、差分电导对、欧姆-KCL 阵列仿真、D2D/C2C/读出噪声、漂移、I–V 非线性、ADC/DAC、稀疏三分、转换器共享、`WriteSchedule`、显式搬运基线。
-- `tests/`：账本、仿真规则、冻结快照、v0.3 重复读取账本/置信区间与结果图表契约，以及理论文档/冻结纪律检查，当前 58 项全部通过。`experiments/run_gemv_controls.py` 跑位宽/形状、噪声和稀疏扫描；`experiments/make_gemv_figures.py` 画边界图；`experiments/run_mnist_mlp.py` 训练并评估 784-64-10 MLP。
+- `tests/`：账本、仿真规则、冻结快照、v0.3 重复读取账本/置信区间与结果图表契约，以及理论文档/冻结纪律检查，当前 59 项全部通过。`experiments/run_gemv_controls.py` 跑位宽/形状、噪声和稀疏扫描；`experiments/make_gemv_figures.py` 画边界图；`experiments/run_mnist_mlp.py` 训练并评估 784-64-10 MLP。
 - `results/`：CSV、JSON、MNIST checkpoint、`frozen-v0.2/` 快照与[实验说明](results/README.md)。冻结后新增 `mnist_ablation_results.json` / `mnist_ablation_conditions.csv`；v0.3 数据在 [`results/v0.3/`](results/v0.3/)；v0.3 冻结快照在 [`results/frozen-v0.3/`](results/frozen-v0.3/MANIFEST.json)（`freeze_v0_3.py --check`）。
 - `pnmodel/instances.py` / `policy.py` / `stats.py`：v0.3 的固定阵列实例推理、重复读取能量账本与 bootstrap CI 辅助；没有改动冻结的 `accounting.py` / `crossbar.py`。
 - `figures/make_pn_f1.py`：PN-F1 架构图的可复现绘制脚本，依赖 Pillow。
