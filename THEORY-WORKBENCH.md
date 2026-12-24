@@ -2,7 +2,7 @@
 
 这个目录是 [`pn-cost-boundary`](https://github.com/caoyilin3/pn-cost-boundary) 的独立 **Git worktree**：
 
-- 本地路径：`D:\pn-cost-boundary-theory`
+- 目录形态：独立 Git worktree（由 `origin/theory` 跟踪）
 - 分支：`theory`（从 `main` 的 `188810bcd54f1ab0895921034f6e597bab693951` 切出）
 - 用途：**只做理论写作与论证**——不是改动 v0.2/v0.3 实验、数据、图或冻结快照的地方。
 
