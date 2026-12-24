@@ -33,6 +33,7 @@ class TheoryDocumentContractTests(unittest.TestCase):
         self.assertIn("任何代码/数据/实验改动都开新版本", workflow)
         self.assertIn("v0.4", workflow)
         self.assertIn("--check-live", workflow)
+        self.assertIn("保留冻结副本原样、不改文档哈希、不重写 Git 历史", workflow)
         errata = (ROOT / "ERRATA-v0.3.md").read_text(encoding="utf-8")
         self.assertIn("仅文档符号", errata)
         self.assertIn("不改变 v0.3 的代码、数据、图、测试或任何数值结果", errata)

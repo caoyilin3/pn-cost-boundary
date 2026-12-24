@@ -14,6 +14,7 @@
 4. **live 文档可以演进，但快照文档副本不可变。** v0.3 manifest 中 `documents` 的 `live_locked` 为 `false`：理论纲领、定位文档（以及 live 的说明文档）可以后发修订；但 `results/frozen-v0.3/README.md`、`POSITIONING.md`、`02-四条理论支柱.md` 是冻结副本，不能编辑。文档修订不得被当作改写已冻结实验结果的许可。
 5. **引用要带版本。** 引用 v0.3 数据、图与结果必须指 [results/frozen-v0.3/MANIFEST.json](results/frozen-v0.3/MANIFEST.json)（或 `--check` 验证通过的快照）；不要用后续 live 版本的数值冒充 v0.3。引用已在 live 修订的理论文本时，注明它是 post-v0.3 的文档修订；若内容影响 citable claim，更新 [ERRATA-v0.3.md](ERRATA-v0.3.md) 并在下一次冻结时纳入。
 6. **文档级勘误不重开 v0.3。** 例如 v0.3 快照里的理论文档曾把 DAC/ADC 参考能量简写成同一个 `e_ref`；正确写法见 [ERRATA-v0.3.md](ERRATA-v0.3.md) 与 live [02-四条理论支柱.md](02-四条理论支柱.md)。快照副本保持原样，代码/数据未改。这种 docs-only 勘误不触发新实验版本；若修订需要改任何冻结的数据、图、代码或测试契约，就必须 v0.4。
+7. **冻结副本里的旧环境路径保留（2026-12-24 决定）。** live README 与公开说明必须使用通用命令，不再写本机绝对路径；但已经冻结的 README 文档副本是历史快照，其字节受 manifest 保护。为遵守不可变纪律，**保留冻结副本原样、不改文档哈希、不重写 Git 历史**。读者运行命令应以 live README 为准，不要把冻结 README 的旧运行块当当前说明。未来的公开文档继续使用通用命令；若需要“完全零命中”的冻结版本，应在新的正式版本中处理，而不是回改旧快照。
 
 ## 2. 当前校验命令
 
@@ -63,3 +64,4 @@ python -B -m unittest discover -s tests -v
 - `documents`: 3（v0.3 报告、POSITIONING、02-四条理论支柱）
 - 依赖：v0.2 manifest SHA-256 `19d79891fb8f149c23b16599abee90f31a1e0b31cfc1372ec6fb711881308a63`；依赖副本在 `results/frozen-v0.3/dependencies/`。
 - `--check-live` 的文档策略：live docs 可变；snapshot docs 不可变（见 manifest 的 `documents[].live_locked=false`）。
+- 公开仓库清理记录：live README 的机器特定解释器路径已在 `main` 的 `0560e1b` 替换为 `pip` / `python -m` 通用命令；冻结副本按上述第 7 条保持原样。
