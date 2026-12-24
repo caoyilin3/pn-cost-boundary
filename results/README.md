@@ -4,7 +4,7 @@
 >
 > **证据等级：合成情景 S1，不是实测芯片。** 所有受控 GEMV 能耗数字都由 `experiments/scenario.py` 的假设参数算出；MNIST 的任务准确率来自真实测试集，其能耗仍是 S1 合成数。结果用来测试仿真器和定位模型内部边界，不能引用为某款芯片、器件或工艺的真实能效，也不能外推为 P1/P2 已被实证确认。
 
-依赖 Python + NumPy + Pillow；请先创建/激活自己的环境，然后安装依赖：
+在装有 NumPy/Pillow 的 Python 环境中运行以下命令（还没有环境时，请先创建/激活自己的环境，再执行 `pip install -r requirements.txt`）：
 
 ```bash
 pip install -r requirements.txt
