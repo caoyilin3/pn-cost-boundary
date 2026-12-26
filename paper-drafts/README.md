@@ -6,6 +6,7 @@
 
 - 中文完整工作稿：[pn-cost-boundary-zh-draft-v0.1.md](pn-cost-boundary-zh-draft-v0.1.md)
 - 每节断言台账：[CLAIM-LEDGER.md](CLAIM-LEDGER.md)
+- 参考文献逐条核对：[REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)
 - 理论骨架（更早的 formal skeleton）：[02-四条理论支柱.md](../02-四条理论支柱.md)
 
 **工作稿状态：** 2026-12-24，v0.1；证据等级 **T2–T3**（S1 合成仿真 + 公共参数部分锚定），**不是 T4 芯片实测**。v0.3 冻结未改动；v0.4 未开启。
@@ -23,6 +24,14 @@
 - From Data-Movement Slogans to Conditional Boundaries: A Formal Cost Analysis for Compute-in-Memory Candidates
 
 **不用** “Post-von Neumann Theory” 作为论文标题；仓库名/工具名可以保留 `pn-cost-boundary`。
+
+## 引文格式与作者信息
+
+- 本中文工作稿采用 **GB/T 7714—2015 顺序编码制**：正文用 `[n]`，文末按正文首次引用顺序编号。18 条文献的题名、作者、年份、DOI/URL 已逐条核对，见 [REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)。若投英文预印本，可统一改回作者-年份或保留编号，但不能中英混用。
+- 当前稿首页放预印本作者信息：**曹译霖，独立研究者**。预印本阶段可使用真实作者与仓库链接。
+- 投双盲期刊/会议前，另生成匿名版：删除作者信息、GitHub/Zenodo 仓库链接、可定位的作者邮箱/致谢，并检查元数据；不要把当前预印本版本直接作为匿名稿上传。
+- `02-四条理论支柱.md` 是设计期的 formal skeleton，使用作者-年份风格；投稿正文以本工作稿的编号文献为准。
+- 正文图路径为 `../figures/PN-E3...` 至 `PN-E8...`，均指冻结资产；本 theory worktree 含 `figures/`，已检查六条相对路径均可解析，导出 PDF/Word 时仍需确认嵌入图片并保留图注。
 
 ## 写作顺序（实际执行）
 
@@ -54,6 +63,7 @@
 1. **先预印本**：可用 Zenodo 的新 record/新版本，或 ChinaXiv；arXiv 若需 endorsement 先不阻塞写作。预印本页应列出冻结版本（v0.2 `frozen-v0.2/MANIFEST.json`、v0.3 `frozen-v0.3/MANIFEST.json`）与证据等级。
 2. **再选期刊/会议**：偏体系结构、评估方法学、建模、EDA/系统评估或国内计算机/电子类方法学期刊；不硬投 PVLDB 等数据库会议。
 3. **语言顺序**：先中文完整稿，同时准备英文摘要与图表标题；投国际时再翻译全文，保留冻结版本号、T0–T4 证据等级和不可外推声明。
+4. **DOI 不混用**：发表新论文时使用新的 Zenodo record/版本（或 ChinaXiv 记录），不要复用 KMS 的论文 DOI；若 ChinaXiv/arXiv 与 Zenodo 有版本关系，应明确写“同一稿的哪一版本”，不要用同一 DOI 指代两篇不同研究线。
 
 工作稿目前只完成中英文标题、英文摘要和中文完整工作稿；尚未投稿、未注册 DOI、未创建 Zenodo/ChinaXiv 记录。论文定稿前不应绕过 `--check`/`--check-live` 的冻结校验，也不要把 live 数值替换成 v0.3 以外版本的数字。
 

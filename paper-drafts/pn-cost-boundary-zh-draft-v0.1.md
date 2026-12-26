@@ -2,9 +2,12 @@
 
 **A Formal Cost-Boundary Evaluation Framework for Compute-in-Memory Candidates: Dual Gates, Closed Ledger, and Reproducible Simulation Boundaries**
 
+**曹译霖 · 独立研究者**
+
 > 工作稿 v0.1 · 2026-12-24 · 证据等级 **T2–T3**（S1 合成仿真 + 公共参数部分锚定）· **非芯片实测**  
-> 写作工作台：每节动笔前的断言台账见 [CLAIM-LEDGER.md](CLAIM-LEDGER.md)；理论骨架与完整推导见 [02-四条理论支柱.md](../02-四条理论支柱.md)。数据与图的冻结入口：[v0.2](../results/frozen-v0.2/MANIFEST.json)、[v0.3](../results/frozen-v0.3/MANIFEST.json)。  
-> 本文档不声称提出新架构；v0.3 未改，v0.4 未开启。
+> 写作工作台：每节动笔前的断言台账见 [CLAIM-LEDGER.md](CLAIM-LEDGER.md)；参考文献核对见 [REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)；理论骨架与完整推导见 [02-四条理论支柱.md](../02-四条理论支柱.md)。  
+> **冻结版本声明：** 本文数值、图与边界结论以 `results/frozen-v0.2/MANIFEST.json` 与 `results/frozen-v0.3/MANIFEST.json` 为准；本文不修改冻结快照，v0.4 未开启。  
+> 本文档不声称提出新架构。本文是预印本工作稿；投稿双盲版本前需移除作者信息及可定位仓库链接。
 
 ## 摘要
 
@@ -202,7 +205,7 @@ v0.2 在 10 bit 下观察到的转换份额约 93%，\(\chi_C≈0.625\to0.312\to
 
 ### 4.1 状态、动作与质量可行集
 
-状态 \(\theta\) 为非理想性/工作负载状态（位宽、D2D、C2C、读出噪声、非线性、漂移、映射等）。动作集 \(\mathcal A\) 至少包括：\(a_{\mathrm{bits}}(b)\)（改 DAC/ADC 位宽）、\(a_{\mathrm{rep}}(r)\)（保持 DAC 输入独立读并平均 \(r\) 次）、\(a_{\mathrm{cal}}\)（声明函数的校准，如逐列仿射，一次性成本按 R 均摊）以及写入/刷新动作。质量向量为 \(Q=(A,\Delta Q,P99_1,P99_2,\mathrm{flips},\mathrm{RMSE}_{\log it},\ldots)\)，其中 \(\Delta Q=A^\ast-A\) 正为掉点。质量可行集 \(\mathcal A_{\mathcal G}(\theta)=\{a\in\mathcal A:Q(\theta,a)\text{ 通过声明约束}\}\)。定义最低代价达标动作
+状态 \(\theta\) 为非理想性/工作负载状态（位宽、D2D、C2C、读出噪声、非线性、漂移、映射等）。动作集 \(\mathcal A\) 至少包括：\(a_{\mathrm{bits}}(b)\)（改 DAC/ADC 位宽）、\(a_{\mathrm{rep}}(r)\)（保持 DAC 输入独立读并平均 \(r\) 次）、\(a_{\mathrm{cal}}\)（声明函数的校准，如逐列仿射，一次性成本按 R 均摊）以及写入/刷新动作。质量向量为 \(Q=(A,\Delta Q,P99_1,P99_2,\mathrm{flips},\mathrm{RMSE}_{\mathrm{logit}},\ldots)\)，其中 \(\Delta Q=A^\ast-A\) 正为掉点。质量可行集 \(\mathcal A_{\mathcal G}(\theta)=\{a\in\mathcal A:Q(\theta,a)\text{ 通过声明约束}\}\)。定义最低代价达标动作
 
 \[
 a^\star(\theta)\in\arg\min_{a\in\mathcal A_{\mathcal G}(\theta)}E^{\mathrm{total}}(\theta,a).
@@ -309,7 +312,7 @@ v0.2 扫描了形状×位宽、噪声与稀疏。256×64 的代表性边界是�
 
 *Fig. PN-E7 — Expanded sparsity × shape × ADC-range sweep.*
 
-**公共参数部分锚定（T3）。** 只把 host DRAM 换成 Horowitz 2014 的 20.3125 pJ/bit（1.3 nJ/64-bit 低端）与 8-bit ADC 换成 Chan et al. 2012 的 3.8 pJ/sample，其余仍 S1。双门窗口从 S1 的 128×32:10 / 256×64:10–11 / 512×128:10–12，扩为仅 ADC 锚定的 10–13 / 10–14 / 10–14；仅 host 或两者均 10–14；质量通过位宽本身不变。它证明的是 S1 窗口对两个系数敏感、**不是工艺极限**；DAC、cell、instance、写入验证与非理想性仍未校准，不能反推任何真实工艺阈值。
+**公共参数部分锚定（T3）。** 只把 host DRAM 换成 Horowitz [1] 的 20.3125 pJ/bit（1.3 nJ/64-bit 低端）与 8-bit ADC 换成 Chan 等 [2] 的 3.8 pJ/sample，其余仍 S1。双门窗口从 S1 的 128×32:10 / 256×64:10–11 / 512×128:10–12，扩为仅 ADC 锚定的 10–13 / 10–14 / 10–14；仅 host 或两者均 10–14；质量通过位宽本身不变。它证明的是 S1 窗口对两个系数敏感、**不是工艺极限**；DAC、cell、instance、写入验证与非理想性仍未校准，不能反推任何真实工艺阈值。
 
 ### 5.5 负结果单列
 
@@ -349,15 +352,15 @@ v0.2 扫描了形状×位宽、噪声与稀疏。256×64 的代表性边界是�
 
 > 逐篇对照而非类别表；以下给出代表性工作的具体差异与保留边界。完整文献见文末。
 
-**CIM 架构与器件评估。** ISAAC [Shafiee et al. 2016] 与 PRIME [Chi et al. 2016] 以交叉阵列为原位模拟/近存 MAC，并在各自架构模型中计入 peripheral conversion 开销；Sebastian et al. [2020] 综述存储器件与存内计算原语。它们的贡献是架构与器件可行性/效率；**我们差在哪：**本文不提出新器件或架构，也不排名，而是将结构门与收益门分开，要求先声明质量、边界与参数等级，再用闭合账本与 \(B_C,\chi_C\) 判定成本主张。**保留的边界：** 本文 v0.2/v0.3 只有仿真，没有 T4；不能拿它们的芯片/模型数据替代本稿冻结的 S1 结果。
+**CIM 架构与器件评估。** ISAAC [3] 与 PRIME [4] 以交叉阵列为原位模拟/近存 MAC，并在各自架构模型中计入 peripheral conversion 开销；Sebastian 等 [5] 综述存储器件与存内计算原语。它们的贡献是架构与器件可行性/效率；**我们差在哪：**本文不提出新器件或架构，也不排名，而是将结构门与收益门分开，要求先声明质量、边界与参数等级，再用闭合账本与 \(B_C,\chi_C\) 判定成本主张。**保留的边界：** 本文 v0.2/v0.3 只有仿真，没有 T4；不能拿它们的芯片/模型数据替代本稿冻结的 S1 结果。
 
-**CIM benchmark、仿真器与建模框架。** NeuroSim [Chen, Peng & Yu 2018] 提供电路级宏模型（面积、时延、能量、非理想性），NeuroSim V1.5 [Read et al. 2025] 扩展量化、噪声注入与器件支持；Houshmand et al. [2023] 对模拟/数字 SRAM IMC 做解析能耗—吞吐建模与端到端调度；Fan et al. [2024] 做边缘 CIM 的 test-time DNN adaptation benchmark；Chowdhury et al. [2024] 的 MELISO 聚焦 RRAM VMM 的误差传播基准。**我们差在哪：**它们在具体器件/电路/体系结构模型内比较候选；本文提供元层——如何定义结构/收益门、如何闭合账本、如何给证据分级，不新增 leaderboard，也不替代 NeuroSim 等高保真仿真。**保留的边界：**若用它们的校准输出，应将证据升级；不能拿本文的简化 W/O 模型冒充器件模型。**互补：** 本框架的 \(B_C\)、质量向量与 T 分级可消费其输出，作为上层判定协议。
+**CIM benchmark、仿真器与建模框架。** NeuroSim [6] 提供电路级宏模型（面积、时延、能量、非理想性），NeuroSim V1.5 [7] 扩展量化、噪声注入与器件支持；Houshmand 等 [8] 对模拟/数字 SRAM IMC 做解析能耗—吞吐建模与端到端调度；Fan 等 [9] 做边缘 CIM 的 test-time DNN adaptation benchmark；Rahman Chowdhury 等 [10] 的 MELISO 聚焦 RRAM VMM 的误差传播基准。**我们差在哪：**它们在具体器件/电路/体系结构模型内比较候选；本文提供元层——如何定义结构/收益门、如何闭合账本、如何给证据分级，不新增 leaderboard，也不替代 NeuroSim 等高保真仿真。**保留的边界：**若用它们的校准输出，应将证据升级；不能拿本文的简化 W/O 模型冒充器件模型。**互补：** 本框架的 \(B_C\)、质量向量与 T 分级可消费其输出，作为上层判定协议。
 
-**ADC/DAC 与能量模型。** Horowitz [2014] 给 45 nm 运算/访存的数量级，说明访存/转换能耗不可忽略；Chan et al. [2012] 给出 8-bit、1 GS/s、3.8 mW ADC 实现；Murmann 的 ADC 性能调查 [Murmann, online] 汇总跨设计取舍；ISAAC、PRIME、NeuroSim 等把转换开销纳入架构/电路能量评估。**我们差在哪：**本文不是新器件测量，也不建立全局 ADC/DAC 回归；它把转换作为可声明、可归因的账本项，以 \(B_C\) 表示其它节省可为其支付的上限，并用敏感性分析显示结论如何随两个公开系数变化。**保留的边界：**S1 系数是合成的；public anchor 只有两个点，其中 Chan 是高速 ADC，不是 CIM 逐列 ADC；DAC、实例、写入验证与非理想性仍未校准，不能把原文的数值当全部 S1 参数背书。
+**ADC/DAC 与能量模型。** Horowitz [1] 给 45 nm 运算/访存的数量级，说明访存/转换能耗不可忽略；Chan 等 [2] 给出 8-bit、1 GS/s、3.8 mW ADC 实现；Murmann 的 ADC 性能调查 [11] 汇总跨设计取舍；ISAAC、PRIME、NeuroSim 等 [3,4,6] 把转换开销纳入架构/电路能量评估。**我们差在哪：**本文不是新器件测量，也不建立全局 ADC/DAC 回归；它把转换作为可声明、可归因的账本项，以 \(B_C\) 表示其它节省可为其支付的上限，并用敏感性分析显示结论如何随两个公开系数变化。**保留的边界：**S1 系数是合成的；public anchor 只有两个点，其中 Chan 是高速 ADC，不是 CIM 逐列 ADC；DAC、实例、写入验证与非理想性仍未校准，不能把原文的数值当全部 S1 参数背书。
 
-**数据搬运、roofline 与系统边界核算。** Roofline [Williams et al. 2009] 把性能受限于带宽/算力；Sze et al. [2017] 综述 DNN 数据流、存储层次与能量优化；Horowitz [2014] 给出计算/访存的能耗数量级；Barroso et al. [2018] 从仓库级系统总成本强调边界选择。**我们差在哪：**这些工作关注性能或系统成本；本文把“搬运主导”作为待验假设，用闭合账本的 \(E_{\mathrm{mov}},E_{\mathrm{conv}},E_{\mathrm{wr}}\) 检验，并把转换预算作为收益门的显式门槛。**保留的边界：**单轴 roofline 不是收益门；本文不做数据中心 TCO 外推，也没有系统级实测。
+**数据搬运、roofline 与系统边界核算。** Roofline [12] 把性能受限于带宽/算力；Sze 等 [13] 综述 DNN 数据流、存储层次与能量优化；Horowitz [1] 给出计算/访存的能耗数量级；Barroso 等 [14] 从仓库级系统总成本强调边界选择。**我们差在哪：**这些工作关注性能或系统成本；本文把“搬运主导”作为待验假设，用闭合账本的 \(E_{\mathrm{mov}},E_{\mathrm{conv}},E_{\mathrm{wr}}\) 检验，并把转换预算作为收益门的显式门槛。**保留的边界：**单轴 roofline 不是收益门；本文不做数据中心 TCO 外推，也没有系统级实测。
 
-**误差统计与报告方法。** Bouthillier et al. [2021] 系统展示随机种子/配置方差如何影响 ML benchmark 结论；Dodge et al. [2019] 讨论实验结果应报告多随机种子下的分布，而非单次最优；Guo et al. [2017] 说明高 accuracy 不自动保证概率校准；bootstrap 来自 Efron [1979]。**我们差在哪：**本文不提出新统计算法，而是把配对实例、P99/flips/RMSE/CI、零方差解释与 T0–T4 组合为 CIM 条件边界的证据规范。**保留的边界：**v0.3 的 10 实例、固定模型/测试集、逐点 CI 与未作多重校正限制了外推；这些统计方法是借用工具，不是原创经验发现。
+**误差统计与报告方法。** Bouthillier 等 [15] 系统展示随机种子/配置方差如何影响 ML benchmark 结论；Dodge 等 [16] 讨论实验结果应报告多随机种子下的分布，而非单次最优；Guo 等 [17] 说明高 accuracy 不自动保证概率校准；bootstrap 来自 Efron [18]。**我们差在哪：**本文不提出新统计算法，而是把配对实例、P99/flips/RMSE/CI、零方差解释与 T0–T4 组合为 CIM 条件边界的证据规范。**保留的边界：**v0.3 的 10 实例、固定模型/测试集、逐点 CI 与未作多重校正限制了外推；这些统计方法是借用工具，不是原创经验发现。
 
 **本稿定位。** 与上述工作相比，本文的贡献不是新的 CIM 架构，而是可审计、可复现、可被反例击倒的条件边界评估协议；它与器件噪声仿真器和真实芯片测量互补，而不是替代。
 
@@ -378,24 +381,26 @@ v0.2 扫描了形状×位宽、噪声与稀疏。256×64 的代表性边界是�
 
 ## 参考文献
 
-- Barroso, L. A., Hölzle, U., & Ranganathan, P. (2018). *The Datacenter as a Computer: Designing Warehouse-Scale Machines* (3rd ed.). Morgan & Claypool. DOI: [10.2200/S00874ED3V01Y201809CAC046](https://doi.org/10.2200/S00874ED3V01Y201809CAC046).
-- Bouthillier, X., Delaunay, P., Bronzi, M., et al. (2021). Accounting for Variance in Machine Learning Benchmarks. *Proceedings of MLSys 2021*. [arXiv:2103.03098](https://arxiv.org/abs/2103.03098); [MLSys proceedings](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html).
-- Chan, C.-H., Zhu, Y., Sin, S.-W., U, S.-P., & Martins, R. P. (2012). A 3.8mW 8b 1GS/s 2b/cycle interleaving SAR ADC with compact DAC structure. *Symposium on VLSI Circuits*. DOI: [10.1109/VLSIC.2012.6243802](https://doi.org/10.1109/VLSIC.2012.6243802).
-- Chen, P.-Y., Peng, X., & Yu, S. (2018). NeuroSim: A Circuit-Level Macro Model for Benchmarking Neuro-Inspired Architectures in Online Learning. *IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems*. DOI: [10.1109/TCAD.2018.2789723](https://doi.org/10.1109/TCAD.2018.2789723).
-- Chi, P., Li, S., Xu, C., Zhang, T., Zhao, J., Liu, Y., Wang, Y., & Xie, Y. (2016). PRIME: A Novel Processing-in-Memory Architecture for Neural Network Computation in ReRAM-Based Main Memory. *ISCA 2016*, 27–39. DOI: [10.1109/ISCA.2016.13](https://doi.org/10.1109/ISCA.2016.13).
-- Chowdhury, M. T. R., Vo, H. Q. N., Ramanan, P., Yildirim, M., & Tutuncuoglu, G. (2024). The Lynchpin of In-Memory Computing: A Benchmarking Framework for Vector-Matrix Multiplication in RRAMs. *International Conference on Neuromorphic Systems (ICONS)*. DOI: [10.1109/ICONS62911.2024.00058](https://doi.org/10.1109/ICONS62911.2024.00058).
-- Dodge, J., Gururangan, S., Card, D., Schwartz, R., & Smith, N. A. (2019). Show Your Work: Improved Reporting of Experimental Results. *EMNLP-IJCNLP 2019*. DOI: [10.18653/v1/D19-1224](https://doi.org/10.18653/v1/D19-1224).
-- Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. *The Annals of Statistics*, 7(1), 1–26. DOI: [10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552).
-- Fan, Z., Wan, Z., Liu, C.-K., Lu, A., Bhardwaj, K., & Raychowdhury, A. (2024). Benchmarking Test-Time DNN Adaptation at Edge with Compute-In-Memory. *ACM Journal on Autonomous Transportation Systems*, Article 16. DOI: [10.1145/3665898](https://doi.org/10.1145/3665898).
-- Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *ICML*, PMLR 70:1321–1330. [PMLR](https://proceedings.mlr.press/v70/guo17a.html).
-- Houshmand, P., Sun, J., & Verhelst, M. (2023). Benchmarking and modeling of analog and digital SRAM in-memory computing architectures. [arXiv:2305.18335](https://arxiv.org/abs/2305.18335). DOI: [10.48550/arXiv.2305.18335](https://doi.org/10.48550/arXiv.2305.18335).
-- Horowitz, M. (2014). Computing's Energy Problem (and What We Can Do About It). *IEEE ISSCC 2014*. DOI: [10.1109/ISSCC.2014.6757323](https://doi.org/10.1109/ISSCC.2014.6757323).
-- Murmann, B. *ADC Performance Survey 1997–present*. GitHub: [github.com/bmurmann/ADC-survey](https://github.com/bmurmann/ADC-survey) (accessed 2026-12-23).
-- Read, J., Lee, M.-Y., Huang, W., Luo, Y.-C., Lu, A., & Yu, S. (2025). NeuroSim V1.5: Improved Software Backbone for Benchmarking Compute-in-Memory Accelerators with Device and Circuit-level Non-idealities. [arXiv:2505.02314](https://arxiv.org/abs/2505.02314). DOI: [10.48550/arXiv.2505.02314](https://doi.org/10.48550/arXiv.2505.02314).
-- Sebastian, A., Le Gallo, M., Khaddam-Aljameh, R., & Eleftheriou, E. (2020). Memory devices and applications for in-memory computing. *Nature Nanotechnology*, 15(7), 529–544. DOI: [10.1038/s41565-020-0655-z](https://doi.org/10.1038/s41565-020-0655-z).
-- Shafiee, A., et al. (2016). ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars. *ISCA 2016*. DOI: [10.1109/ISCA.2016.12](https://doi.org/10.1109/ISCA.2016.12).
-- Sze, V., Chen, Y.-H., Yang, T.-J., & Emer, J. S. (2017). Efficient Processing of Deep Neural Networks: A Tutorial and Survey. *Proceedings of the IEEE*, 105(12), 2295–2329. DOI: [10.1109/JPROC.2017.2761740](https://doi.org/10.1109/JPROC.2017.2761740).
-- Williams, S., Waterman, A., & Patterson, D. (2009). Roofline: An Insightful Visual Performance Model for Multicore Architectures. *Communications of the ACM*, 52(4), 65–76. DOI: [10.1145/1498765.1498785](https://doi.org/10.1145/1498765.1498785).
+参考文献按正文首次引用顺序编号，采用 GB/T 7714—2015 顺序编码制。中文稿正文用 [n]；如投英文预印本，可整体转为作者-年份或保留编号，但须全文一致。
+
+[1] HOROWITZ M. Computing's energy problem (and what we can do about it)[C]//2014 IEEE International Solid-State Circuits Conference Digest of Technical Papers (ISSCC). 2014: 10-14. DOI: [10.1109/ISSCC.2014.6757323](https://doi.org/10.1109/ISSCC.2014.6757323).
+[2] CHAN C H, ZHU Y, SIN S W, et al. A 3.8mW 8b 1GS/s 2b/cycle interleaving SAR ADC with compact DAC structure[C]//2012 Symposium on VLSI Circuits (VLSIC). 2012: 86-87. DOI: [10.1109/VLSIC.2012.6243802](https://doi.org/10.1109/VLSIC.2012.6243802).
+[3] SHAFIEE A, NAG A, MURALIMANOHAR N, et al. ISAAC: A convolutional neural network accelerator with in-situ analog arithmetic in crossbars[C]//2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA). 2016: 14-26. DOI: [10.1109/ISCA.2016.12](https://doi.org/10.1109/ISCA.2016.12).
+[4] CHI P, LI S, XU C, et al. PRIME: A novel processing-in-memory architecture for neural network computation in ReRAM-based main memory[C]//2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA). 2016: 27-39. DOI: [10.1109/ISCA.2016.13](https://doi.org/10.1109/ISCA.2016.13).
+[5] SEBASTIAN A, LE GALLO M, KHADDAM-ALJAMEH R, et al. Memory devices and applications for in-memory computing[J]. Nature Nanotechnology, 2020, 15(7): 529-544. DOI: [10.1038/s41565-020-0655-z](https://doi.org/10.1038/s41565-020-0655-z).
+[6] CHEN P Y, PENG X, YU S. NeuroSim: A circuit-level macro model for benchmarking neuro-inspired architectures in online learning[J]. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 2018, 37(12): 3067-3080. DOI: [10.1109/TCAD.2018.2789723](https://doi.org/10.1109/TCAD.2018.2789723).
+[7] READ J, LEE M Y, HUANG W H, et al. NeuroSim V1.5: Improved software backbone for benchmarking compute-in-memory accelerators with device- and circuit-level non-idealities[EB/OL]. arXiv:2505.02314v2, 2025. DOI: [10.48550/arXiv.2505.02314](https://doi.org/10.48550/arXiv.2505.02314).
+[8] HOUSHMAND P, SUN J, VERHELST M. Benchmarking and modeling of analog and digital SRAM in-memory computing architectures[EB/OL]. arXiv:2305.18335, 2023. DOI: [10.48550/arXiv.2305.18335](https://doi.org/10.48550/arXiv.2305.18335).
+[9] FAN Z, WAN Z, LIU C K, et al. Benchmarking test-time DNN adaptation at edge with compute-in-memory[J]. ACM Journal on Autonomous Transportation Systems, 2024, 1(3): Article 16. DOI: [10.1145/3665898](https://doi.org/10.1145/3665898).
+[10] RAHMAN CHOWDHURY M T, NGUYEN VO H Q, RAMANAN P, et al. The lynchpin of in-memory computing: A benchmarking framework for vector-matrix multiplication in RRAMs[C]//2024 International Conference on Neuromorphic Systems (ICONS). 2024: 336-342. DOI: [10.1109/ICONS62911.2024.00058](https://doi.org/10.1109/ICONS62911.2024.00058).
+[11] MURMANN B. ADC performance survey 1997–present[EB/OL]. [2026-12-26]. [https://github.com/bmurmann/ADC-survey](https://github.com/bmurmann/ADC-survey).
+[12] WILLIAMS S, WATERMAN A, PATTERSON D. Roofline: An insightful visual performance model for multicore architectures[J]. Communications of the ACM, 2009, 52(4): 65-76. DOI: [10.1145/1498765.1498785](https://doi.org/10.1145/1498765.1498785).
+[13] SZE V, CHEN Y H, YANG T J, et al. Efficient processing of deep neural networks: A tutorial and survey[J]. Proceedings of the IEEE, 2017, 105(12): 2295-2329. DOI: [10.1109/JPROC.2017.2761740](https://doi.org/10.1109/JPROC.2017.2761740).
+[14] BARROSO L A, HÖLZLE U, RANGANATHAN P. The datacenter as a computer: Designing warehouse-scale machines[M]. 3rd ed. San Rafael, CA: Morgan & Claypool Publishers, 2018. DOI: [10.2200/S00874ED3V01Y201809CAC046](https://doi.org/10.2200/S00874ED3V01Y201809CAC046).
+[15] BOUTHILLIER X, DELAUNAY P, BRONZI M, et al. Accounting for variance in machine learning benchmarks[C]//Proceedings of MLSys 2021. 2021. arXiv:2103.03098. URL: [https://arxiv.org/abs/2103.03098](https://arxiv.org/abs/2103.03098).
+[16] DODGE J, GURURANGAN S, CARD D, et al. Show your work: Improved reporting of experimental results[C]//Proceedings of EMNLP-IJCNLP 2019. 2019: 2185-2194. DOI: [10.18653/v1/D19-1224](https://doi.org/10.18653/v1/D19-1224).
+[17] GUO C, PLEISS G, SUN Y, et al. On calibration of modern neural networks[C]//Proceedings of the 34th International Conference on Machine Learning. PMLR 70, 2017: 1321-1330. URL: [https://proceedings.mlr.press/v70/guo17a.html](https://proceedings.mlr.press/v70/guo17a.html).
+[18] EFRON B. Bootstrap methods: Another look at the jackknife[J]. The Annals of Statistics, 1979, 7(1): 1-26. DOI: [10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552).
 
 ---
 
