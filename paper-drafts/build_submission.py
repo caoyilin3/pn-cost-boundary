@@ -66,6 +66,11 @@ def make_sources() -> tuple[str, str, str, str]:
     draft = DRAFT.read_text(encoding="utf-8")
     title_cn, title_en = draft.splitlines()[0], draft.splitlines()[2]
     body = clean_body(draft)
+    for forbidden in ("WT", "双门口", "\\parallel"):
+        if forbidden in body:
+            raise SystemExit(f"source still contains forbidden notation/phrase: {forbidden}")
+    if body.count(r"B_C^{\mathrm{wr}}") < 2:
+        raise SystemExit("expected wr-labelled write budget in §2.4 and A2.5")
     ref_marker = "\n## 参考文献\n"
     if ref_marker not in body:
         raise SystemExit("reference section marker not found")
@@ -82,9 +87,12 @@ def make_sources() -> tuple[str, str, str, str]:
         "> 本文所有实验参数、随机种子、图表数据与复现说明均在匿名补充材料中提供；本文不依赖外部仓库链接。证据等级为 T2–T3（S1 合成仿真 + 公共参数部分锚定），非芯片实测。",
     ]) + "\n\n"
     pre_body = body.replace(ref_marker, PRE_AVAIL + ref_marker, 1)
-    ano_body = body.replace(ref_marker, ANO_AVAIL + ref_marker, 1)
+    ano_body = body.replace("见数据与代码可用性", "见匿名补充材料")
+    ano_body = ano_body.replace(ref_marker, ANO_AVAIL + ref_marker, 1)
     pre_md = pre_header + pre_body
     ano_md = ano_header + ano_body
+    if "见数据与代码可用性" in ano_md:
+        raise SystemExit("anonymous draft still points to a named availability section")
     for forbidden in ("v0.4", "冻结", "MANIFEST", "frozen", "caoyilin3"):
         if forbidden.lower() in ano_md.lower():
             raise SystemExit(f"anonymous source still contains governance/identity string: {forbidden}")
