@@ -40,6 +40,7 @@
 - 最新实测：预印本 PDF 2,755,172 bytes，SHA-256 `223394bd6bf955652fd3a7c113c0658f61c789adbcdaea9c9fccba7928bc14bd`；匿名版 PDF 2,751,590 bytes，SHA-256 `cf4cf2b3667f33dde62be8edb0bf7556a5f8bf17e2b65bf424ad21226a1b0601`。
 - PDF 的完整文件哈希含 Chrome 生成的 PDF 对象标识，重新构建即使文本相同也可能得到不同文件哈希；内容核对以两种抽取器的文本结果与 `PDF-SHA256SUMS.txt` 为准。
 - 此前下载或附件缓存若是旧哈希，请以本轮哈希和重新导出的文件为准。
+- 若同名附件仍被缓存，请使用与上述 PDF 字节完全相同的带时间文件名副本：[verified-release-20261226T1616/](verified-release-20261226T1616/README.md)，该目录另有 `PDF-SHA256SUMS.txt` 可通过 `sha256sum -c` 校验。
 
 ## 尚未做
 

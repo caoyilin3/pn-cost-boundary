@@ -13,6 +13,7 @@
 - 参考文献逐条核对：[REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)
 - 导出与实查记录：[EXPORT-NOTES.md](EXPORT-NOTES.md)
 - 本次发布的 PDF 哈希：[PDF-SHA256SUMS.txt](PDF-SHA256SUMS.txt)
+- 防同名附件缓存的带时间快照：[verified-release-20261226T1616/README.md](verified-release-20261226T1616/README.md)
 - 导出脚本：[build_submission.py](build_submission.py) + [print.css](print.css)
 - 理论骨架（更早的 formal skeleton）：[02-四条理论支柱.md](../02-四条理论支柱.md)
 
