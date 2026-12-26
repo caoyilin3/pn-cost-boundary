@@ -41,13 +41,8 @@ ANO_AVAIL = """
 
 ## 数据与代码可用性
 
-本稿为匿名评审版本。为遵守双盲要求，本文不提供可定位作者的代码仓库或预印本链接。数值、图与边界结论基于已冻结的 v0.2/v0.3 仿真快照（2026-12-21 / 2026-12-23）；复现材料将在录用后随版本公开。
+实验参数、随机种子、图表数据与复现说明见匿名补充材料。为遵守双盲要求，本文不提供可定位作者的代码仓库或外部链接。
 """
-
-FRONT_NOTE = (
-    "> 本文数值、图与边界结论以 `results/frozen-v0.2/MANIFEST.json` 与 "
-    "`results/frozen-v0.3/MANIFEST.json` 为准；本文不修改冻结快照，v0.4 未开启。"
-)
 
 
 def clean_body(draft: str) -> str:
@@ -79,18 +74,20 @@ def make_sources() -> tuple[str, str, str, str]:
         title_en,
         "**曹译霖 · 独立研究者**",
         "**预印本 v0.1 · 2026-12-26**  \n**证据等级：T2–T3（S1 合成仿真 + 公共参数部分锚定）· 非芯片实测**",
-        FRONT_NOTE,
     ]) + "\n\n"
     ano_header = "\n\n".join([
         title_cn,
         title_en,
-        "**匿名评审版本 · 2026-12-26**  \n**证据等级：T2–T3（S1 合成仿真 + 公共参数部分锚定）· 非芯片实测**",
-        FRONT_NOTE,
+        "**匿名评审版本 · 2026-12-26**",
+        "> 本文所有实验参数、随机种子、图表数据与复现说明均在匿名补充材料中提供；本文不依赖外部仓库链接。证据等级为 T2–T3（S1 合成仿真 + 公共参数部分锚定），非芯片实测。",
     ]) + "\n\n"
     pre_body = body.replace(ref_marker, PRE_AVAIL + ref_marker, 1)
     ano_body = body.replace(ref_marker, ANO_AVAIL + ref_marker, 1)
     pre_md = pre_header + pre_body
     ano_md = ano_header + ano_body
+    for forbidden in ("v0.4", "冻结", "MANIFEST", "frozen", "caoyilin3"):
+        if forbidden.lower() in ano_md.lower():
+            raise SystemExit(f"anonymous source still contains governance/identity string: {forbidden}")
     PRE_MD.write_text(pre_md, encoding="utf-8")
     ANO_MD.write_text(ano_md, encoding="utf-8")
     return title_cn, title_en, pre_md, ano_md

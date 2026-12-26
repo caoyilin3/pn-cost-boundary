@@ -7,15 +7,13 @@
 **预印本 v0.1 · 2026-12-26**  
 **证据等级：T2–T3（S1 合成仿真 + 公共参数部分锚定）· 非芯片实测**
 
-> 本文数值、图与边界结论以 `results/frozen-v0.2/MANIFEST.json` 与 `results/frozen-v0.3/MANIFEST.json` 为准；本文不修改冻结快照，v0.4 未开启。
-
 ## 摘要
 
-后冯·诺依曼/存算融合讨论常把“算术发生在哪里”“数据搬运是否减少”“总能量是否更省”混成一个结论。本文提出一个面向存算融合候选的**形式化代价边界评估框架**：先把候选是否改变算术执行位置写成结构门，再把计入转换、写入/刷新、I/O 与 setup 摊销后能否严格节省能量写成收益门，并用闭合账本、转换余量 \(B_C\) 与转换预算比 \(\chi_C\) 给出预算等价式。我们在显式理想化（稠密方阵、无跳过/门控、每行 DAC、每列 ADC、指数位宽与线性主项）下推导 \(\chi_C(n,b)\) 的规模—位宽标度命题，列出全部假设与反例条件；进一步把“量化受限→提高位宽、独立随机读出受限→重复读取、确定性非线性受限→校准”写成带假设的引理组。v0.2/v0.3 的冻结实验（S1 合成能量情景）给出条件边界、负结果与对参数假设的敏感性；公共参数只对 host DRAM 与 8-bit ADC 两个能量点值做了部分锚定。本文不报告芯片能效，不主张模拟计算普遍优于数字，也不把存算边界与知识代谢/KMS 合并为统一理论。贡献的最高证据等级为 **T2–T3**。
+后冯·诺依曼/存算融合讨论常把“算术发生在哪里”“数据搬运是否减少”“总能量是否更省”混成一个结论。本文提出一个面向存算融合候选的**形式化代价边界评估框架**：先把候选是否改变算术执行位置写成结构门，再把计入转换、写入/刷新、I/O 与 setup 摊销后能否严格节省能量写成收益门，并用闭合账本、转换余量 \(B_C\) 与转换预算比 \(\chi_C\) 给出预算等价式。我们在显式理想化（稠密方阵、无跳过/门控、每行 DAC、每列 ADC、指数位宽与线性主项）下推导 \(\chi_C(n,b)\) 的规模—位宽标度命题，列出全部假设与反例条件；进一步把“量化受限→提高位宽、独立随机读出受限→重复读取、确定性非线性受限→校准”写成带假设的引理组。v0.2/v0.3 的实验（S1 合成能量情景）给出条件边界、负结果与对参数假设的敏感性；公共参数只对 host DRAM 与 8-bit ADC 两个能量点值做了部分锚定。本文不报告芯片能效，不主张模拟计算普遍优于数字，也不把存算边界与知识代谢/KMS 合并为统一理论。贡献的最高证据等级为 **T2–T3**。
 
 **关键词：** 存算一体；形式化评估；转换预算；闭合账本；可复现研究；证据分层
 
-**Abstract.** Discussions of post-von Neumann and compute-in-memory (CIM) systems often conflate where arithmetic happens, whether data movement decreases, and whether total energy is actually saved. This paper presents a formal cost-boundary evaluation framework for CIM candidates. We separate a structural gate (where MAC operations execute) from a benefit gate (whether a candidate is strictly cheaper after conversion, writes/refresh, I/O, and setup amortization are charged), and derive an equivalent budget condition using the closed ledger, conversion headroom \(B_C\), and budget ratio \(\chi_C\). Under explicit idealizations—dense square arrays, no skipping/gating, one DAC per row, one ADC per column, exponential bit-width scaling, and stated leading terms—we derive a scale–bit-width proposition for \(\chi_C(n,b)\) together with its assumptions and counterexample conditions. We also state conditional lemmas that couple error sources, mitigation actions, and their energy cost. Frozen v0.2/v0.3 experiments under the synthetic S1 scenario illustrate conditional boundaries, negative results, and sensitivity to two partially anchored public energy coefficients. The evidence level is T2–T3, not T4 silicon measurement. We make no claim of a new architecture, no universal advantage of analog computing, and no unification with knowledge-metabolism/KMS standards.
+**Abstract.** Discussions of post-von Neumann and compute-in-memory (CIM) systems often conflate where arithmetic happens, whether data movement decreases, and whether total energy is actually saved. This paper presents a formal cost-boundary evaluation framework for CIM candidates. We separate a structural gate (where MAC operations execute) from a benefit gate (whether a candidate is strictly cheaper after conversion, writes/refresh, I/O, and setup amortization are charged), and derive an equivalent budget condition using the closed ledger, conversion headroom \(B_C\), and budget ratio \(\chi_C\). Under explicit idealizations—dense square arrays, no skipping/gating, one DAC per row, one ADC per column, exponential bit-width scaling, and stated leading terms—we derive a scale–bit-width proposition for \(\chi_C(n,b)\) together with its assumptions and counterexample conditions. We also state conditional lemmas that couple error sources, mitigation actions, and their energy cost. The v0.2/v0.3 experiments under the synthetic S1 scenario illustrate conditional boundaries, negative results, and sensitivity to two partially anchored public energy coefficients. The evidence level is T2–T3, not T4 silicon measurement. We make no claim of a new architecture, no universal advantage of analog computing, and no unification with knowledge-metabolism/KMS standards.
 
 ## 1. 引言
 
@@ -23,7 +21,7 @@
 
 “后冯·诺依曼”“存算融合”“CIM”常被用作同一组主张的缩写：算术离存储更近，数据搬运更少，所以系统会更省能。但这三句话是不同的命题。数据搬运是否原本就是主导项，是一个假设而不是公理；把 MAC 放进阵列改变了执行结构，并不自动等于扣除了 DAC/ADC、写入/刷新、I/O 与外围之后的净收益；系统总能量下降，也不自动意味着任务质量约束仍然成立。
 
-本文所问的是：**对某个声明的候选、基线、工作负载与质量约束，在什么条件下可以说它既改变了执行结构，又真正节省能量？** 我们给出一个可审计、可复现、能被反例击倒的条件边界框架，并用冻结的 v0.2/v0.3 仿真说明它如何工作、在哪里失效、对哪些参数敏感。
+本文所问的是：**对某个声明的候选、基线、工作负载与质量约束，在什么条件下可以说它既改变了执行结构，又真正节省能量？** 我们给出一个可审计、可复现、能被反例击倒的条件边界框架，并用 v0.2/v0.3 仿真说明它如何工作、在哪里失效、对哪些参数敏感。
 
 ### 1.2 现有评估缺口
 
@@ -41,15 +39,15 @@
    \[
    E^{\mathrm{total}}=E^{\mathrm{act}}+E^{\mathrm{mov}}+E^{\mathrm{conv}}+E^{\mathrm{wr}}+E^{\mathrm{oh}}+\frac{E^{\mathrm{setup}}}{R},
    \]
-   定义 \(B_C:=E_B-(E_C-E_C^{\mathrm{conv}})\)、\(\chi_C:=E_C^{\mathrm{conv}}/B_C\)，并证明 \(B_C>0\) 时 \(E_C<E_B\iff\chi_C<1\)（命题 1.1）。
+   定义 \(B_C:=E_B^{\mathrm{total}}-(E_C^{\mathrm{total}}-E_C^{\mathrm{conv}})\)、\(\chi_C:=E_C^{\mathrm{conv}}/B_C\)，并证明 \(B_C>0\) 时 \(E_C^{\mathrm{total}}<E_B^{\mathrm{total}}\iff\chi_C<1\)（命题 1.1）。
 3. **规模—位宽标度命题（§3）。** 在显式的 A2.1–A2.5 理想化下推导 \(\chi_C(n,b)\) 的主项、规模/位宽推论与反例条件；明确哪些假设被违反后结论失效，不能外推到工艺极限。
-4. **误差源—动作—代价耦合引理（§4）。** 给出引理 3.1（独立零均值同协方差读出下 \(\mathbb E\|\bar\varepsilon_r\|^2=\operatorname{Tr}(C)/r\)；固定 D2D/给定输入量化/确定性非线性不衰减；重复读取账本）与引理 3.2（位宽只作用于量化主项，校准只吸收其函数类可表示的确定性分量，最低代价动作依赖误差源），并附 A3.1/A3.2、证明与反例条件。
-5. **可复现实验与条件边界（§5）。** 用冻结的 v0.2/v0.3 实验展示：受控 GEMV 的位宽窗口与稀疏/量程边界；MNIST top-1 持平但 S1 能量约 1.95×；10 实例配对 CI、噪声—能量耦合、P3 写入/刷新、稀疏×量程与公共参数部分锚定；并单列负结果。
+4. **误差源—动作—代价耦合引理（§4）。** 给出引理 3.1（独立零均值同协方差读出下 \(\mathbb E\|\bar{\varepsilon}_r\|_2^2=\operatorname{Tr}(C)/r\)；固定 D2D/给定输入量化/确定性非线性不衰减；重复读取账本）与引理 3.2（位宽只作用于量化主项，校准只吸收其函数类可表示的确定性分量，最低代价动作依赖误差源），并附 A3.1/A3.2、证明与反例条件。
+5. **可复现实验与条件边界（§5）。** 用 v0.2/v0.3 实验展示：受控 GEMV 的位宽窗口与稀疏/量程边界；MNIST top-1 持平但 S1 能量约 1.95×；10 实例配对 CI、噪声—能量耦合、P3 写入/刷新、稀疏×量程与公共参数部分锚定；并单列负结果。
 6. **统计口径与证据分层（§6）。** 给出最低报告集、置信区间抽样单位、零方差解释与 T0–T4 证据分层；明确本文最高证据为 T2–T3，不含 T4 芯片实测。
 
 ### 1.4 证据等级与不做的声明
 
-本文的 MNIST **任务准确率**来自真实测试集；能量、DAC/ADC、非理想性与权值映射是 **S1 合成情景**，另有一部分公共能量锚定。所有 v0.2/v0.3 数据、图与数值以 `results/frozen-v0.2/MANIFEST.json`、`results/frozen-v0.3/MANIFEST.json` 为准。
+本文的 MNIST **任务准确率**来自真实测试集；能量、DAC/ADC、非理想性与权值映射是 **S1 合成情景**，另有一部分公共能量锚定。所有 v0.2/v0.3 数据、图与数值均来自对应实验数据包。
 
 本文**不**声称：提出新的后冯·诺依曼架构；某 CIM 芯片能效是 X 倍；某工艺的拐点是 Y bit；模拟计算优于数字；噪声提高准确率或校准修复随机噪声；存算边界已经与知识代谢/KMS 统一；或者把 S1/部分公共锚定写成芯片实测。知识代谢/KMS 是另一条研究线，不在此框架的检验范围内。
 
@@ -96,14 +94,15 @@ E^{\mathrm{total}}_X=E^{\mathrm{act}}_X+E^{\mathrm{mov}}_X+E^{\mathrm{conv}}_X
 \tag{2.2}
 \]
 
-闭合要求 \(\mathcal R_E=0\)，或逐项列出未归类项并说明。仿真实现中由事件级审计支撑：每个事件有唯一 `event_id`、类别、域、边界与类型，重复事件拒绝入账；汇总必须回收到相应字段。每个 \(E^k\) 在声明边界内只计一次；\(R\) 对各条件一致，一次性 setup 不能按不同 R 摊销后比较（实现与审计规则见 v0.2 冻结实验说明）。
+闭合要求 \(\mathcal R_E=0\)，或逐项列出未归类项并说明。仿真实现中由事件级审计支撑：每个事件有唯一 `event_id`、类别、域、边界与类型，重复事件拒绝入账；汇总必须回收到相应字段。每个 \(E^k\) 在声明边界内只计一次；\(R\) 对各条件一致，一次性 setup 不能按不同 R 摊销后比较（实现与审计规则见 v0.2 实验说明）。
 
 ### 2.4 收益门与预算等价式
 
 在质量约束通过的前提下，记候选去掉转换项后的总能量 \(E_C^{\mathrm{other}}:=E_C^{\mathrm{total}}-E_C^{\mathrm{conv}}\)，定义
 
 \[
-B_C:=E_B^{\mathrm{total}}-E_C^{\mathrm{other}},\qquad
+B_C:=E_B^{\mathrm{total}}-E_C^{\mathrm{other}}
+=E_B^{\mathrm{total}}-(E_C^{\mathrm{total}}-E_C^{\mathrm{conv}}),\qquad
 \chi_C:=\frac{E_C^{\mathrm{conv}}}{B_C}\quad(B_C>0).
 \tag{2.3}
 \]
@@ -205,7 +204,7 @@ v0.2 在 10 bit 下观察到的转换份额约 93%，\(\chi_C≈0.625\to0.312\to
 
 ### 4.1 状态、动作与质量可行集
 
-状态 \(\theta\) 为非理想性/工作负载状态（位宽、D2D、C2C、读出噪声、非线性、漂移、映射等）。动作集 \(\mathcal A\) 至少包括：\(a_{\mathrm{bits}}(b)\)（改 DAC/ADC 位宽）、\(a_{\mathrm{rep}}(r)\)（保持 DAC 输入独立读并平均 \(r\) 次）、\(a_{\mathrm{cal}}\)（声明函数的校准，如逐列仿射，一次性成本按 R 均摊）以及写入/刷新动作。质量向量为 \(Q=(A,\Delta Q,P99_1,P99_2,\mathrm{flips},\mathrm{RMSE}_{\mathrm{logit}},\ldots)\)，其中 \(\Delta Q=A^\ast-A\) 正为掉点。质量可行集 \(\mathcal A_{\mathcal G}(\theta)=\{a\in\mathcal A:Q(\theta,a)\text{ 通过声明约束}\}\)。定义最低代价达标动作
+状态 \(\theta\) 为非理想性/工作负载状态（位宽、D2D、C2C、读出噪声、非线性、漂移、映射等）。动作集 \(\mathcal A\) 至少包括：\(a_{\mathrm{bits}}(b)\)（改 DAC/ADC 位宽）、\(a_{\mathrm{rep}}(r)\)（保持 DAC 输入独立读并平均 \(r\) 次）、\(a_{\mathrm{cal}}\)（声明函数的校准，如逐列仿射，一次性成本按 R 均摊）以及写入/刷新动作。质量向量为 \(Q=(A,\Delta Q,P99_{1},P99_{2},\mathrm{flips},\mathrm{RMSE}_{\mathrm{logit}},\ldots)\)，其中 \(\Delta Q=A^\ast-A\) 正为掉点。质量可行集 \(\mathcal A_{\mathcal G}(\theta)=\{a\in\mathcal A:Q(\theta,a)\text{ 通过声明约束}\}\)。定义最低代价达标动作
 
 \[
 a^\star(\theta)\in\arg\min_{a\in\mathcal A_{\mathcal G}(\theta)}E^{\mathrm{total}}(\theta,a).
@@ -221,12 +220,12 @@ e_j=e_{\mathrm{static}}+e_{\mathrm{quant}}(b,x)+\varepsilon_j,\qquad j=1,\ldots,
 \tag{4.2}
 \]
 
-其中 \(e_{\mathrm{static}}\) 是固定 D2D/系统偏差，\(e_{\mathrm{quant}}\) 是给定输入/位宽的确定性量化项，\(\varepsilon_j\) 是随机读出项，满足**两两不相关、零均值、同协方差矩阵 \(C\)**。相关结构必须显式声明。v0.3 的 `crossbar_gemv` 将 C2C 与读出噪声按每次 pass 独立抽样，故归入 \(\varepsilon_j\)；若 C2C 在同一实例的重复窗口内相关或固定（慢漂移同理），必须归入静态/相关误差项，**不得**直接套用 \(1/r\)。
+其中 \(e_{\mathrm{static}}\) 是固定 D2D/系统偏差，\(e_{\mathrm{quant}}\) 是给定输入/位宽的确定性量化项，\(\varepsilon_j\) 是随机读出项，满足**两两不相关、零均值、同协方差矩阵 \(C\)**。相关结构必须显式声明。v0.3 的 `crossbar_gemv` 将 C2C 与读出噪声按每次 pass 独立抽样，故归入 \(\varepsilon_j\)；若 C2C 在同一实例的重复窗口内相关或固定（慢漂移同理），必须归入静态/相关误差项，**不得**直接套用 \(1/r\) 的结论。
 
 **引理 3.1.** 在 A3.1 下，\(\bar e_r=e_{\mathrm{static}}+e_{\mathrm{quant}}+\bar\varepsilon_r\)，且
 
 \[
-\mathbb E\|\bar\varepsilon_r\|_2^2=\frac{\operatorname{Tr}(C)}{r}=\frac{\sigma_{\mathrm{rand}}^2}{r}.
+\mathbb E\|\bar{\varepsilon}_r\|_2^2=\frac{\operatorname{Tr}(C)}{r}=\frac{\sigma_{\mathrm{rand}}^2}{r}.
 \tag{4.3}
 \]
 
@@ -239,7 +238,7 @@ e_j=e_{\mathrm{static}}+e_{\mathrm{quant}}(b,x)+\varepsilon_j,\qquad j=1,\ldots,
 
 主机 I/O、写入/刷新与 setup 不重复；这是读路径的声明式账本模型，不是电路实测。若 \(\varepsilon_j\) 相关或有偏，\(\operatorname{Tr}(C)/r\) 不再成立，收益可能很小甚至为零。
 
-**证明。** \(\bar\varepsilon_r=r^{-1}\sum_j\varepsilon_j\)；两两不相关与零均值给出 \(\mathbb E\|\bar\varepsilon_r\|^2=r^{-2}\sum_j\operatorname{Tr}(C)=\operatorname{Tr}(C)/r\)。固定项在平均下不变。其余由账本定义。∎
+**证明。** \(\bar{\varepsilon}_r=r^{-1}\sum_j\varepsilon_j\)；两两不相关与零均值给出 \(\mathbb E\|\bar{\varepsilon}_r\|_2^2=r^{-2}\sum_j\operatorname{Tr}(C)=\operatorname{Tr}(C)/r\)。固定项在平均下不变。其余由账本定义。∎
 
 **反例条件。** 若重复读取显著降低固定 D2D 或给定输入的确定性非线性；或相关/有偏读出的均方仍按 \(1/r\) 下降，则 A3.1 被违反，引理须改写。它不是“重复读治所有误差”的定理。
 
@@ -264,7 +263,7 @@ e_j=e_{\mathrm{static}}+e_{\mathrm{quant}}(b,x)+\varepsilon_j,\qquad j=1,\ldots,
 
 ## 5. 可复现实验与条件边界
 
-本节所有数值均对应冻结版本：v0.2 MANIFEST、v0.3 MANIFEST；完整参数、种子与运行产物分别见 v0.2 结果说明 与 v0.3 报告。下文所有数字化结果属于 T2/T3，不是 T4。
+本节所有数值均来自 v0.2/v0.3 实验数据包；完整参数、随机种子、图表数据与复现说明见数据与代码可用性。下文所有数字化结果属于 T2/T3，不是 T4。
 
 ### 5.1 S1 合成情景
 
@@ -352,7 +351,7 @@ v0.2 扫描了形状×位宽、噪声与稀疏。256×64 的代表性边界是�
 
 > 逐篇对照而非类别表；以下给出代表性工作的具体差异与保留边界。完整文献见文末。
 
-**CIM 架构与器件评估。** ISAAC [3] 与 PRIME [4] 以交叉阵列为原位模拟/近存 MAC，并在各自架构模型中计入 peripheral conversion 开销；Sebastian 等 [5] 综述存储器件与存内计算原语。它们的贡献是架构与器件可行性/效率；**我们差在哪：**本文不提出新器件或架构，也不排名，而是将结构门与收益门分开，要求先声明质量、边界与参数等级，再用闭合账本与 \(B_C,\chi_C\) 判定成本主张。**保留的边界：** 本文 v0.2/v0.3 只有仿真，没有 T4；不能拿它们的芯片/模型数据替代本稿冻结的 S1 结果。
+**CIM 架构与器件评估。** ISAAC [3] 与 PRIME [4] 以交叉阵列为原位模拟/近存 MAC，并在各自架构模型中计入 peripheral conversion 开销；Sebastian 等 [5] 综述存储器件与存内计算原语。它们的贡献是架构与器件可行性/效率；**我们差在哪：**本文不提出新器件或架构，也不排名，而是将结构门与收益门分开，要求先声明质量、边界与参数等级，再用闭合账本与 \(B_C,\chi_C\) 判定成本主张。**保留的边界：** 本文 v0.2/v0.3 只有仿真，没有 T4；不能拿它们的芯片/模型数据替代本稿的 S1 结果。
 
 **CIM benchmark、仿真器与建模框架。** NeuroSim [6] 提供电路级宏模型（面积、时延、能量、非理想性），NeuroSim V1.5 [7] 扩展量化、噪声注入与器件支持；Houshmand 等 [8] 对模拟/数字 SRAM IMC 做解析能耗—吞吐建模与端到端调度；Fan 等 [9] 做边缘 CIM 的 test-time DNN adaptation benchmark；Rahman Chowdhury 等 [10] 的 MELISO 聚焦 RRAM VMM 的误差传播基准。**我们差在哪：**它们在具体器件/电路/体系结构模型内比较候选；本文提供元层——如何定义结构/收益门、如何闭合账本、如何给证据分级，不新增 leaderboard，也不替代 NeuroSim 等高保真仿真。**保留的边界：**若用它们的校准输出，应将证据升级；不能拿本文的简化 W/O 模型冒充器件模型。**互补：** 本框架的 \(B_C\)、质量向量与 T 分级可消费其输出，作为上层判定协议。
 
@@ -373,11 +372,11 @@ v0.2 扫描了形状×位宽、噪声与稀疏。256×64 的代表性边界是�
 5. **未做芯片级/电路级/在线实验。** 无电路级 ADC/DAC、IR drop、潜行路径、在线训练；P3 online 行仅写入调度账本，无训练精度/收敛结论。KMS/知识代谢是独立研究线，本稿不称统一理论。
 6. **不要用更漂亮的 S1 拟合替代校准。** 没有 T4 资源时，本文定位就是“形式化评估框架 + 可复现仿真边界分析（T2/T3）”。
 
-**下一步优先级。** (i) 同工艺/同架构的联合参数卡，缺数据时先做公开数值的单因子/联合 sensitivity；(ii) 若资源允许推进 T4 测量与独立复现，预注册质量门槛、种子规则、多重比较与不确定性；(iii) 补全命题 2.1/引理 3.1–3.2 的形式附录与更完整 related work；(iv) v0.4 未开启，只有出现明确的新问题、代码/数据 bug 修复或必须重做的实验才按新的正式版本处理，不为 S1 调参开版本；(v) KMS 独立推进，若未来要谈上层的“信息系统价值—代价代谢框架”，只作为保留各自证据等级的待检验猜想。
+**下一步优先级。** (i) 同工艺/同架构的联合参数卡，缺数据时先做公开数值的单因子/联合 sensitivity；(ii) 若资源允许推进 T4 测量与独立复现，预注册质量门槛、种子规则、多重比较与不确定性；(iii) 补全命题 2.1/引理 3.1–3.2 的形式附录与更完整 related work；(iv) 只有出现明确的新问题、代码/数据 bug 修复或必须重做的实验才按新的正式版本处理，不为 S1 调参开版本；(v) KMS 独立推进，若未来要谈上层的“信息系统价值—代价代谢框架”，只作为保留各自证据等级的待检验猜想。
 
 ## 9. 结论
 
-本文没有提出新的后冯·诺依曼架构，也没有证明模拟计算优于数字。它提供的是一套**可审计、可复现、可被反例击倒的条件边界评估框架**：用结构门与收益门分开“结构上像 CIM”和“经济性上过收益门”；用闭合账本、\(B_C\) 与 \(\chi_C\) 把总能量口号改写成条件预算；用显式假设的规模—位宽命题和误差源—动作—代价引理说明边界怎样移动、如何被反驳；用 v0.2/v0.3 的冻结实验展示 S1 条件边界、负结果和对两个公开能量系数的敏感性；用 T0–T4 与最低报告集约束可引用的措辞。一句话：**不是“后冯赢了”，而是给后冯/存算候选一套可审计、可复现、可被反例击倒的条件边界框架。**
+本文没有提出新的后冯·诺依曼架构，也没有证明模拟计算优于数字。它提供的是一套**可审计、可复现、可被反例击倒的条件边界评估框架**：用结构门与收益门分开“结构上像 CIM”和“经济性上过收益门”；用闭合账本、\(B_C\) 与 \(\chi_C\) 把总能量口号改写成条件预算；用显式假设的规模—位宽命题和误差源—动作—代价引理说明边界怎样移动、如何被反驳；用 v0.2/v0.3 的实验展示 S1 条件边界、负结果和对两个公开能量系数的敏感性；用 T0–T4 与最低报告集约束可引用的措辞。一句话：**不是“后冯赢了”，而是给后冯/存算候选一套可审计、可复现、可被反例击倒的条件边界框架。**
 
 
 ## 数据与代码可用性
