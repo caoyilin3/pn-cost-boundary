@@ -8,7 +8,7 @@
 
 ## 从哪里开始
 
-0. [中文完整工作稿 v0.1](paper-drafts/pn-cost-boundary-zh-draft-v0.1.md) + [每节断言台账](paper-drafts/CLAIM-LEDGER.md) + [写作顺序与投稿计划](paper-drafts/README.md)：按保守型标题与九节论文结构起草。
+0. [中文完整工作稿 v0.1](paper-drafts/pn-cost-boundary-zh-draft-v0.1.md) + [每节断言台账](paper-drafts/CLAIM-LEDGER.md) + [写作顺序与投稿计划](paper-drafts/README.md)：按保守型标题与九节论文结构起草。已导出的干净文件：[预印本 PDF](paper-drafts/pn-cost-boundary-zh-submission-v0.1.pdf)（含作者）与 [匿名评审 PDF](paper-drafts/anonymous-review-zh-v0.1.pdf)；实查记录见 [EXPORT-NOTES.md](paper-drafts/EXPORT-NOTES.md)。
 1. [02｜四条理论支柱](02-四条理论支柱.md)：正式论文骨架（§1–§8，含假设 A2.1–A2.5、命题 1.1/2.1、引理 3.1/3.2、T0–T4、具体 related work、v0.4 计划）。
 2. [POSITIONING.md](POSITIONING.md)：研究定位、证据等级、两条研究线边界（不把存算边界与 KMS 硬合成大一统）。
 3. [00｜核心理论](00-核心理论.md) 与 [01｜形式模型](01-形式模型.md)：更早的理论基础与形式模型。

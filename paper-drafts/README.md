@@ -5,11 +5,17 @@
 ## 当前稿
 
 - 中文完整工作稿：[pn-cost-boundary-zh-draft-v0.1.md](pn-cost-boundary-zh-draft-v0.1.md)
+- 预印本投稿源（含作者）：[pn-cost-boundary-zh-submission-v0.1.md](pn-cost-boundary-zh-submission-v0.1.md)
+- 预印本 PDF（含作者，16 页）：[pn-cost-boundary-zh-submission-v0.1.pdf](pn-cost-boundary-zh-submission-v0.1.pdf)
+- 匿名评审源：[anonymous-review-zh-v0.1.md](anonymous-review-zh-v0.1.md)
+- 匿名评审 PDF（16 页）：[anonymous-review-zh-v0.1.pdf](anonymous-review-zh-v0.1.pdf)
 - 每节断言台账：[CLAIM-LEDGER.md](CLAIM-LEDGER.md)
 - 参考文献逐条核对：[REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)
+- 导出与实查记录：[EXPORT-NOTES.md](EXPORT-NOTES.md)
+- 导出脚本：[build_submission.py](build_submission.py) + [print.css](print.css)
 - 理论骨架（更早的 formal skeleton）：[02-四条理论支柱.md](../02-四条理论支柱.md)
 
-**工作稿状态：** 2026-12-24，v0.1；证据等级 **T2–T3**（S1 合成仿真 + 公共参数部分锚定），**不是 T4 芯片实测**。v0.3 冻结未改动；v0.4 未开启。
+**工作稿状态：** 2026-12-26，v0.1；证据等级 **T2–T3**（S1 合成仿真 + 公共参数部分锚定），**不是 T4 芯片实测**。v0.3 冻结未改动；v0.4 未开启。预印本稿和匿名稿均已导出为 16 页 PDF。
 
 ## 工作标题
 
@@ -29,7 +35,7 @@
 
 - 本中文工作稿采用 **GB/T 7714—2015 顺序编码制**：正文用 `[n]`，文末按正文首次引用顺序编号。18 条文献的题名、作者、年份、DOI/URL 已逐条核对，见 [REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)。若投英文预印本，可统一改回作者-年份或保留编号，但不能中英混用。
 - 当前稿首页放预印本作者信息：**曹译霖，独立研究者**。预印本阶段可使用真实作者与仓库链接。
-- 投双盲期刊/会议前，另生成匿名版：删除作者信息、GitHub/Zenodo 仓库链接、可定位的作者邮箱/致谢，并检查元数据；不要把当前预印本版本直接作为匿名稿上传。
+- 已单独生成匿名版：删除作者信息、作者仓库链接与可定位致谢，并检查 PDF 元数据作者字段。匿名稿的正文中没有 `曹译霖`、`caoyilin3` 或可定位的作者仓库路径；但论文本身仍放在公开的 `theory` 分支，真正的双盲投稿应通过投稿系统提交匿名文件，并避免公开预印本与双盲投稿同时暴露身份。
 - `02-四条理论支柱.md` 是设计期的 formal skeleton，使用作者-年份风格；投稿正文以本工作稿的编号文献为准。
 - 正文图路径为 `../figures/PN-E3...` 至 `PN-E8...`，均指冻结资产；本 theory worktree 含 `figures/`，已检查六条相对路径均可解析，导出 PDF/Word 时仍需确认嵌入图片并保留图注。
 
@@ -65,9 +71,9 @@
 3. **语言顺序**：先中文完整稿，同时准备英文摘要与图表标题；投国际时再翻译全文，保留冻结版本号、T0–T4 证据等级和不可外推声明。
 4. **DOI 不混用**：发表新论文时使用新的 Zenodo record/版本（或 ChinaXiv 记录），不要复用 KMS 的论文 DOI；若 ChinaXiv/arXiv 与 Zenodo 有版本关系，应明确写“同一稿的哪一版本”，不要用同一 DOI 指代两篇不同研究线。
 
-工作稿目前只完成中英文标题、英文摘要和中文完整工作稿；尚未投稿、未注册 DOI、未创建 Zenodo/ChinaXiv 记录。论文定稿前不应绕过 `--check`/`--check-live` 的冻结校验，也不要把 live 数值替换成 v0.3 以外版本的数字。
+已完成中英文标题、英文摘要、中文完整稿、干净预印本 PDF 与匿名评审 PDF；尚未投稿、未注册 DOI、未创建 Zenodo/ChinaXiv 记录。论文定稿前不应绕过 `--check`/`--check-live` 的冻结校验，也不要把 live 数值替换成 v0.3 以外版本的数字。
 
-## 图表英文标题（待定稿时统一）
+## 图表英文标题（已统一）
 
 - Fig. PN-E3 — v0.2 array-scale window mechanism.
 - Fig. PN-E4 — MNIST error-source ablation and error attribution.
