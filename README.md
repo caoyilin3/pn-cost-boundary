@@ -1,5 +1,7 @@
 # pn-cost-boundary
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25654257.svg)](https://doi.org/10.5281/zenodo.25654257)
+
 **Post-von Neumann 候选的形式化代价边界评估框架**
 
 本框架不主张取代存储程序式架构；它评估的是异构系统中哪些工作负载/算子从 F0 迁到 F1–F3，以及代价是否闭合。
