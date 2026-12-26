@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import hashlib
 from pathlib import Path
 
 import pymupdf
@@ -26,6 +27,7 @@ PRE_PDF = HERE / "pn-cost-boundary-zh-submission-v0.1.pdf"
 ANO_MD = HERE / "anonymous-review-zh-v0.1.md"
 ANO_PDF = HERE / "anonymous-review-zh-v0.1.pdf"
 TMP = Path(r"D:\tmp_pn_pdf_build")
+PDF_DATE = "D:20261226080000Z"  # fixed document date; full-file SHA is build-specific
 
 LOCAL_LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 FOOTER_MARK = "\n---\n\n> 工作稿；数据与图以"
@@ -165,6 +167,8 @@ def set_metadata(pdf: Path, title: str, author: str | None, anonymous: bool) -> 
     )
     meta["keywords"] = "compute-in-memory; post-von Neumann; cost-boundary; formal evaluation; reproducible research"
     meta["creator"] = "anonymous" if anonymous else "pn-cost-boundary"
+    meta["creationDate"] = PDF_DATE
+    meta["modDate"] = PDF_DATE
     # Keep the Chrome producer, but make the author field explicit.
     if author:
         meta["author"] = author
@@ -186,6 +190,16 @@ def set_metadata(pdf: Path, title: str, author: str | None, anonymous: bool) -> 
     tmp.replace(pdf)
 
 
+def write_checksums() -> None:
+    lines = [
+        "# SHA-256 sums for the final, text-verified PDFs (2026-12-26).",
+        "# Verify from paper-drafts/: sha256sum -c PDF-SHA256SUMS.txt",
+    ]
+    for pdf in (PRE_PDF, ANO_PDF):
+        lines.append(f"{hashlib.sha256(pdf.read_bytes()).hexdigest()}  {pdf.name}")
+    (HERE / "PDF-SHA256SUMS.txt").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+
+
 def main() -> None:
     TMP.mkdir(exist_ok=True)
     title_cn, title_en, _, _ = make_sources()
@@ -200,6 +214,8 @@ def main() -> None:
         chrome_pdf(html, pdf)
         set_metadata(pdf, clean_title, None if anonymous else "曹译霖", anonymous)
         print("done", pdf.name)
+    write_checksums()
+    print("wrote PDF-SHA256SUMS.txt")
 
 
 if __name__ == "__main__":

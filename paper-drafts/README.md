@@ -12,6 +12,7 @@
 - 每节断言台账：[CLAIM-LEDGER.md](CLAIM-LEDGER.md)
 - 参考文献逐条核对：[REFERENCE-AUDIT.md](REFERENCE-AUDIT.md)
 - 导出与实查记录：[EXPORT-NOTES.md](EXPORT-NOTES.md)
+- 本次发布的 PDF 哈希：[PDF-SHA256SUMS.txt](PDF-SHA256SUMS.txt)
 - 导出脚本：[build_submission.py](build_submission.py) + [print.css](print.css)
 - 理论骨架（更早的 formal skeleton）：[02-四条理论支柱.md](../02-四条理论支柱.md)
 

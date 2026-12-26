@@ -33,6 +33,14 @@
 - **匿名版边界：** PDF 本身已脱名，但文件位于公开 theory 仓库时仍可通过仓库历史定位作者。真正的双盲投稿应提交匿名文件到投稿系统，不要把公开预印本/仓库当作匿名渠道。
 - **年份说明：** [7] 以所引 v2 写 `2026（首版 2025；本文引用 v2）`；[14] 按原书出版年 `2018（按原书出版年；Crossref 索引 2019）`，两者与 [REFERENCE-AUDIT.md](REFERENCE-AUDIT.md) 一致。
 
+## 2026-12-26 16:16 最新重建与发布哈希
+
+- 本地重新运行 `python paper-drafts/build_submission.py` 后，以 **pypdf 与 PyMuPDF 两种抽取器**分别核对两份 PDF：`WT`=0、`双门口`=0、`\parallel`=0、`双门窗口`=2；匿名版 `见数据与代码可用性`=0、`见匿名补充材料`=2。
+- 当前发布文件：[PDF-SHA256SUMS.txt](PDF-SHA256SUMS.txt) 记录本次两份 PDF 的完整 SHA-256；脚本每次重建都会重写该清单。
+- 最新实测：预印本 PDF 2,755,172 bytes，SHA-256 `223394bd6bf955652fd3a7c113c0658f61c789adbcdaea9c9fccba7928bc14bd`；匿名版 PDF 2,751,590 bytes，SHA-256 `cf4cf2b3667f33dde62be8edb0bf7556a5f8bf17e2b65bf424ad21226a1b0601`。
+- PDF 的完整文件哈希含 Chrome 生成的 PDF 对象标识，重新构建即使文本相同也可能得到不同文件哈希；内容核对以两种抽取器的文本结果与 `PDF-SHA256SUMS.txt` 为准。
+- 此前下载或附件缓存若是旧哈希，请以本轮哈希和重新导出的文件为准。
+
 ## 尚未做
 
 - 尚未将论文挂到 Zenodo/ChinaXiv，未创建新 DOI；也未按具体期刊模板转 Word/LaTeX。
